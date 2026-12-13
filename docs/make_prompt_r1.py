@@ -8,7 +8,7 @@ sha = hashlib.sha256(code.encode()).hexdigest()
 
 P = f"""HRF-Res job (arXiv 2610.37906), run 1: an equal-budget tuning test of HRF-Res vs LIF-Res on sMNIST. Please do exactly this.
 
-VM: ONE GPU VM with 4x H100 80GB (if not offered: 4x A100 80GB; if 4 GPUs are not offered, take the largest count up to 8 of H100/A100/H200 and pass that count as --gpus below). At least 32 vCPUs and 128 GiB RAM. Nonpreemptible, internet on, expiry 24 hours (safety net only, no cost cap). Put all steps in ONE run so it finishes and the VM can be deleted without me. Report `nproc`, `free -g` and `nvidia-smi`.
+VM: ONE GPU VM with 1x H100 80GB (if not offered: 1x A100 80GB). 16 vCPUs and 64 GiB RAM are enough. Nonpreemptible, internet on, expiry 13 hours. Use --gpus 1 below. Put all steps in ONE run so it finishes and the VM can be deleted without me. Report `nproc`, `free -g` and `nvidia-smi`.
 
 STEP 1 - setup:
 ```
@@ -27,10 +27,11 @@ Save the file below as ~/r1/falsify/hrf_bench.py EXACTLY as given (do not edit i
 
 STEP 2 - smoke (tiny sizes, separate output dir, about 10-20 min):
 ```
-timeout 2h python falsify/hrf_bench.py --repo ~/HRF-Res --data_dir ~/r1/data --out smoke --mode all --gpus <N> \\
+timeout 2h python falsify/hrf_bench.py --repo ~/HRF-Res --data_dir ~/r1/data --out smoke --mode all --gpus 1 \\
   --n_per_space 8 --n_rerank 2 --n_final 1 --n_seeds 2 --anchor_seeds 1 2>&1 | tee logs/smoke.log
 ```
 It must end with `DONE all` and print a SUMMARY with a VERDICT line (the smoke verdict means nothing; ignore it).
+From logs/smoke.log take the median of the per-config seconds printed in the stage-1 lines (`valid ...%  <sec>s`) and report it. The main run screens 1200 configs, so projected stage-1 hours = 1200 x median / 3600 (+ about 1.5 h for rerank, final and anchors). If that projection exceeds 11 hours, do NOT start step 3: stop, report the numbers to me and delete the VM.
 If the smoke fails ONLY because of a bug in my driver (e.g. a wrong attribute name, a shape mismatch, an import path, a dtype or device error, a JSON key error), you may fix that bug in falsify/hrf_bench.py, with these limits:
  - never change anything that decides the result: the search spaces and their ranges, n_per_space / n_rerank / n_final / n_seeds, the seeds, the validation split, the selection rule (rank 1 by sklearn validation), the readout objective, the summary() rule and thresholds;
  - never edit any file of the authors' repo;
@@ -39,7 +40,7 @@ If the failure is in the authors' code or the environment and you cannot fix it 
 
 STEP 3 - main run:
 ```
-timeout 22h python falsify/hrf_bench.py --repo ~/HRF-Res --data_dir ~/r1/data --out results --mode all --gpus <N> 2>&1 | tee logs/main.log
+timeout 11h30m python falsify/hrf_bench.py --repo ~/HRF-Res --data_dir ~/r1/data --out results --mode all --gpus 1 2>&1 | tee logs/main.log
 ```
 While it runs, every ~30 min refresh the artifact: `tar czf r1_partial.tgz results logs falsify smoke` and save it as a Lor artifact (overwrite the previous one), so a hang or expiry never loses finished stages (each stage writes its JSON atomically, and re-running the same command resumes from them).
 If the main run dies, re-run the same command once (it resumes); report what happened.
