@@ -1,6 +1,6 @@
 # HRF-Res (arXiv 2610.37906): is the 26.6-point sMNIST gap over LIF-Res a property of the neuron, or of the tuning?
 
-**Verdict: FALSIFIED (strong).** With equal tuning, the sMNIST gap is 8.80 points (paired 95% CI [8.38, 9.23]), not 26.6. Decision rule fixed and pushed before the run (commit e5f7b60).
+**Verdict: FALSIFIED (strong).** With equal tuning, the sMNIST gap is 8.80 points (paired 95% CI [8.38, 9.23]), not 26.6. Decision rule fixed and pushed before the run (commit e5f7b60). **Scope: this verdict covers the sMNIST part of Table 1 only.** The SHD part (83.48 vs 72.95) is tested separately, see "SHD run" below.
 
 **Paper.** "Beyond Low-Pass Dynamics: Frequency-Selective Spiking Reservoirs with Resonant Neurons" (Micheli, Gallicchio, Tomen; NeurIPS 2026). Code: https://github.com/AuroraMicheli/HRF-Res, commit `a3dfa947110592c3ebdd43c9871034ceafb188dd`.
 
@@ -96,6 +96,39 @@ split, selection rule, readout and summary rule are untouched. The as-run script
 `falsify/hrf_bench.py` (sha256 `d88356fb…1ed1fb`) is exactly `results/run1/results/harness_fixes.diff`, with the
 explanation in `harness_fixes.txt`. Separately, `timeout 11h30m` is not accepted by this VM's `timeout`; the main run
 was restarted with the same limit written as `690m` (`logs/main_timeout_error.log`).
+
+## SHD run (pre-registered; no result yet)
+
+Table 1 also claims HRF-Res 83.48 ± 0.44 vs LIF-Res 72.95 ± 0.53 on SHD (N = 3000), a 10.53-point gap. Run 1 did not
+test it. `falsify/hrf_bench_shd.py` applies the same protocol to SHD:
+
+- **Same as sMNIST:** the authors' code for models, data (`SHDDataset`, 250 bins over 1.4 s), readout and sampler;
+  anchors = the released `configs/table1/shd_*.yaml`, seeds 42-46; stage 1 on the authors' ranges
+  (`configs/search/shd_*.yaml`) and a symmetric "wide" space for both models; validation = the stratified 10% split
+  of the training set that `scripts/search.py` uses; top 12 re-scored with sklearn; top 3 retrained with seeds
+  42-51 on all 8,156 training samples and scored on the 2,264 test samples; selected = rank 1 by validation.
+- **Budget:** 100 configs per (model, space), 400 in total, over search seeds 0-2. That is the authors' own HRF-Res
+  budget (100) per space; they used 80 for LIF-Res.
+- **Wide spaces (both models):**
+  - shared: dt [0.02, 1], ρ [0.5, 1.5], input scaling [0.01, 2], θ_LIF [0.01, 1], input density [0.02, 0.3],
+    C ∈ {1e-3 … 10}, encoder→reservoir connectivity ∈ {0.1, 0.2, 0.5, 1};
+  - LIF-Res: τ_lo [0.3, 30], τ_hi [10, 3000], θ_lo [1e-4, 0.05], θ_hi [1e-3, 1];
+  - HRF-Res: stiffness bounds [0.005, 0.5] / [0.05, 5], damping bounds [0.001, 0.1] / [0.01, 1], θ_HRF [1e-4, 0.1].
+  The authors search input density and connectivity for HRF-Res only.
+
+**Decision rule (SHD):**
+- H = max(83.48, my selected HRF-Res test mean); L = my selected LIF-Res test mean.
+- **FALSIFIED** if H − L < 5. I do not use the card's example threshold of 10 here: the reported SHD gap, 10.53, is
+  already almost at it, so a 10-point bar would test almost nothing. 5 points is the card's "within a few points".
+- **Strength:** strong if the paired 95% interval of H − L is entirely below 5; weak if it crosses 5.
+- **NOT FALSIFIED** if H − L ≥ 5, and I will say so.
+- **INCONCLUSIVE** if the anchors do not reproduce the paper (HRF-Res outside 83.48 ± 1, LIF-Res outside 72.95 ± 3).
+- Reported, not deciding: H − L against 10, the per-seed searches, non-finite draws.
+
+Speed changes only (no effect on any number): two search processes share the GPU, anchors run while the search runs,
+sklearn fits run in threads (the fix from run 1, built in) and start as soon as their features exist. I tested the
+driver end to end on my laptop against a small mock of the authors' package (their code is not run on my machine).
+Prompt: `docs/LOR_PROMPT_SHD.txt`.
 
 ## Reproduce
 
