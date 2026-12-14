@@ -1,0 +1,9 @@
+torch==2.7.1
+torchvision==0.22.1
+scikit-learn==1.6.1
+threadpoolctl==3.5.0
+joblib==1.6.0
+numpy==2.2.6
+scipy==1.15.3
+PyYAML==6.0.2
+tqdm==4.70.1

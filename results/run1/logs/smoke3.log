@@ -1,0 +1,88 @@
+ENV {"torch": "2.7.1+cu128", "cuda": "12.8", "device": "cuda", "gpu": "NVIDIA H100 80GB HBM3", "tf32": false, "cpus": 8}
+
+=== readout_check ===
+readout check hrf_res: valid gpu 93.51% vs sklearn 93.53%
+readout check lif_res: valid gpu 68.61% vs sklearn 68.58%
+
+=== anchors ===
+anchor hrf_res (paper 93.64)             test 93.53 +/- 0.00  (1 seeds)
+anchor lif_res (paper 67.0)              test 68.23 +/- 0.00  (1 seeds)
+
+=== search ===
+ENV {"torch": "2.7.1+cu128", "cuda": "12.8", "device": "cuda", "gpu": "NVIDIA H100 80GB HBM3", "tf32": false, "cpus": 8}
+
+=== shard ===
+[0/1 1/32] lif_res|author|s0|0          valid  63.51%    9.7s
+[0/1 2/32] lif_res|author|s0|1          valid  57.70%    9.2s
+[0/1 3/32] lif_res|author|s0|2          valid  70.51%    8.9s
+[0/1 4/32] lif_res|author|s1|0          valid  54.46%    8.8s
+[0/1 5/32] lif_res|author|s1|1          valid  61.47%    9.1s
+[0/1 6/32] lif_res|author|s1|2          valid   0.00%    6.8s
+[0/1 7/32] lif_res|author|s2|0          valid  73.84%    9.2s
+[0/1 8/32] lif_res|author|s2|1          valid  74.88%    9.2s
+[0/1 9/32] lif_res|wide|s0|0            valid  80.88%    9.2s
+[0/1 10/32] lif_res|wide|s0|1            valid  77.49%    9.2s
+[0/1 11/32] lif_res|wide|s0|2            valid  62.12%    9.2s
+[0/1 12/32] lif_res|wide|s1|0            valid  73.33%    9.1s
+[0/1 13/32] lif_res|wide|s1|1            valid  74.75%    9.2s
+[0/1 14/32] lif_res|wide|s1|2            valid  68.30%    9.2s
+[0/1 15/32] lif_res|wide|s2|0            valid  63.21%    9.2s
+[0/1 16/32] lif_res|wide|s2|1            valid  75.75%    9.3s
+[0/1 17/32] hrf_res|author|s0|0          valid  83.07%    9.1s
+[0/1 18/32] hrf_res|author|s0|1          valid  84.77%    9.3s
+[0/1 19/32] hrf_res|author|s0|2          valid  90.11%    9.9s
+[0/1 20/32] hrf_res|author|s1|0          valid  89.54%    9.9s
+[0/1 21/32] hrf_res|author|s1|1          valid  93.37%    8.3s
+[0/1 22/32] hrf_res|author|s1|2          valid  90.72%    9.8s
+[0/1 23/32] hrf_res|author|s2|0          valid  83.51%    9.1s
+[0/1 24/32] hrf_res|author|s2|1          valid  88.75%    9.9s
+[0/1 25/32] hrf_res|wide|s0|0            valid  75.05%    9.1s
+[0/1 26/32] hrf_res|wide|s0|1            valid  69.67%    7.8s
+[0/1 27/32] hrf_res|wide|s0|2            valid  71.98%    9.3s
+[0/1 28/32] hrf_res|wide|s1|0            valid  80.65%    8.5s
+[0/1 29/32] hrf_res|wide|s1|1            valid  79.44%    9.9s
+[0/1 30/32] hrf_res|wide|s1|2            valid  31.30%    8.9s
+[0/1 31/32] hrf_res|wide|s2|0            valid  54.11%    7.9s
+[0/1 32/32] hrf_res|wide|s2|1            valid  90.40%    9.7s
+DONE shard
+stage 1: 32 trials
+
+=== rerank ===
+rerank lif_res|wide|s0|0            gpu-readout valid  80.88%  sklearn valid  81.98%
+rerank lif_res|wide|s0|1            gpu-readout valid  77.49%  sklearn valid  78.25%
+rerank hrf_res|author|s1|1          gpu-readout valid  93.37%  sklearn valid  93.37%
+rerank hrf_res|author|s1|2          gpu-readout valid  90.72%  sklearn valid  90.77%
+
+=== final ===
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+lif_res rank 1 (lif_res|wide|s0|0)       test 81.54 +/- 0.36  (2 seeds)
+hrf_res rank 1 (hrf_res|author|s1|1)     test 93.82 +/- 0.04  (2 seeds)
+
+=== summary ===
+SUMMARY
+anchor hrf_res: 93.53 +/- 0.00 (paper 93.64)
+anchor lif_res: 68.23 +/- 0.00 (paper 67.0)
+hrf_res|rank1    hrf_res|author|s1|1          space author sklearn valid 93.37  test 93.82 +/- 0.04 (n=2)
+lif_res|rank1    lif_res|wide|s0|0            space wide   sklearn valid 81.98  test 81.54 +/- 0.36 (n=2)
+stage1 hrf_res  author seed 0: 3 configs, best screening valid 90.11% (hrf_res|author|s0|2), non-finite 0
+stage1 hrf_res  author seed 1: 3 configs, best screening valid 93.37% (hrf_res|author|s1|1), non-finite 0
+stage1 hrf_res  author seed 2: 2 configs, best screening valid 88.75% (hrf_res|author|s2|1), non-finite 0
+stage1 hrf_res  wide   seed 0: 3 configs, best screening valid 75.05% (hrf_res|wide|s0|0), non-finite 0
+stage1 hrf_res  wide   seed 1: 3 configs, best screening valid 80.65% (hrf_res|wide|s1|0), non-finite 0
+stage1 hrf_res  wide   seed 2: 2 configs, best screening valid 90.40% (hrf_res|wide|s2|1), non-finite 0
+stage1 lif_res  author seed 0: 3 configs, best screening valid 70.51% (lif_res|author|s0|2), non-finite 0
+stage1 lif_res  author seed 1: 3 configs, best screening valid 61.47% (lif_res|author|s1|1), non-finite 1
+stage1 lif_res  author seed 2: 2 configs, best screening valid 74.88% (lif_res|author|s2|1), non-finite 0
+stage1 lif_res  wide   seed 0: 3 configs, best screening valid 80.88% (lif_res|wide|s0|0), non-finite 0
+stage1 lif_res  wide   seed 1: 3 configs, best screening valid 74.75% (lif_res|wide|s1|1), non-finite 0
+stage1 lif_res  wide   seed 2: 2 configs, best screening valid 75.75% (lif_res|wide|s2|1), non-finite 0
+RULE: H = max(93.64, 93.82) = 93.82; L = 81.54; H - L = 12.28 (paired 95% CI [11.51, 13.06]); HRF-Res < 90 (selected or released): False; anchors reproduce paper: True
+VERDICT: NOT FALSIFIED
+DONE all

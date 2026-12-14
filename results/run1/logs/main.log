@@ -1,0 +1,1404 @@
+ENV {"torch": "2.7.1+cu128", "cuda": "12.8", "device": "cuda", "gpu": "NVIDIA H100 80GB HBM3", "tf32": false, "cpus": 8}
+
+=== readout_check ===
+readout check hrf_res: valid gpu 93.51% vs sklearn 93.53%
+readout check lif_res: valid gpu 68.61% vs sklearn 68.58%
+
+=== anchors ===
+anchor hrf_res (paper 93.64)             test 93.52 +/- 0.19  (5 seeds)
+anchor lif_res (paper 67.0)              test 66.38 +/- 1.85  (5 seeds)
+
+=== search ===
+ENV {"torch": "2.7.1+cu128", "cuda": "12.8", "device": "cuda", "gpu": "NVIDIA H100 80GB HBM3", "tf32": false, "cpus": 8}
+
+=== shard ===
+[0/1 1/1200] lif_res|author|s0|0          valid  63.51%   10.0s
+[0/1 2/1200] lif_res|author|s0|1          valid  57.70%    9.2s
+[0/1 3/1200] lif_res|author|s0|2          valid  70.51%    8.9s
+[0/1 4/1200] lif_res|author|s0|3          valid  75.54%    9.3s
+[0/1 5/1200] lif_res|author|s0|4          valid  78.00%    9.3s
+[0/1 6/1200] lif_res|author|s0|5          valid  77.40%    9.2s
+[0/1 7/1200] lif_res|author|s0|6          valid  75.53%    9.2s
+[0/1 8/1200] lif_res|author|s0|7          valid  78.63%    9.2s
+[0/1 9/1200] lif_res|author|s0|8          valid  71.07%    9.2s
+[0/1 10/1200] lif_res|author|s0|9          valid  77.82%    9.2s
+[0/1 11/1200] lif_res|author|s0|10         valid  68.26%    9.2s
+[0/1 12/1200] lif_res|author|s0|11         valid  71.25%    9.2s
+[0/1 13/1200] lif_res|author|s0|12         valid  71.74%    9.2s
+[0/1 14/1200] lif_res|author|s0|13         valid  60.51%    8.1s
+[0/1 15/1200] lif_res|author|s0|14         valid  71.67%    9.2s
+[0/1 16/1200] lif_res|author|s0|15         valid  68.51%    9.2s
+[0/1 17/1200] lif_res|author|s0|16         valid  77.72%    9.2s
+[0/1 18/1200] lif_res|author|s0|17         valid  74.37%    9.2s
+[0/1 19/1200] lif_res|author|s0|18         valid  79.51%    9.2s
+[0/1 20/1200] lif_res|author|s0|19         valid  71.26%    9.2s
+[0/1 21/1200] lif_res|author|s0|20         valid  70.77%    9.2s
+[0/1 22/1200] lif_res|author|s0|21         valid  69.09%    9.2s
+[0/1 23/1200] lif_res|author|s0|22         valid  76.12%    9.3s
+[0/1 24/1200] lif_res|author|s0|23         valid  68.16%    9.0s
+[0/1 25/1200] lif_res|author|s0|24         valid  69.11%    9.1s
+[0/1 26/1200] lif_res|author|s0|25         valid  60.32%    8.6s
+[0/1 27/1200] lif_res|author|s0|26         valid  63.23%    8.7s
+[0/1 28/1200] lif_res|author|s0|27         valid  73.07%    8.8s
+[0/1 29/1200] lif_res|author|s0|28         valid  55.40%    7.7s
+[0/1 30/1200] lif_res|author|s0|29         valid  67.74%    9.2s
+[0/1 31/1200] lif_res|author|s0|30         valid   0.00%    6.8s
+[0/1 32/1200] lif_res|author|s0|31         valid   0.00%    6.8s
+[0/1 33/1200] lif_res|author|s0|32         valid   0.00%    6.8s
+[0/1 34/1200] lif_res|author|s0|33         valid  75.86%    9.2s
+[0/1 35/1200] lif_res|author|s0|34         valid  60.32%    8.2s
+[0/1 36/1200] lif_res|author|s0|35         valid  65.84%    9.2s
+[0/1 37/1200] lif_res|author|s0|36         valid  70.86%    9.3s
+[0/1 38/1200] lif_res|author|s0|37         valid  62.25%    9.2s
+[0/1 39/1200] lif_res|author|s0|38         valid  70.30%    9.3s
+[0/1 40/1200] lif_res|author|s0|39         valid  75.54%    9.3s
+[0/1 41/1200] lif_res|author|s0|40         valid  65.42%    9.2s
+[0/1 42/1200] lif_res|author|s0|41         valid  61.89%    8.4s
+[0/1 43/1200] lif_res|author|s0|42         valid  74.74%    9.2s
+[0/1 44/1200] lif_res|author|s0|43         valid  69.74%    8.9s
+[0/1 45/1200] lif_res|author|s0|44         valid  62.82%    9.2s
+[0/1 46/1200] lif_res|author|s0|45         valid  72.95%    9.2s
+[0/1 47/1200] lif_res|author|s0|46         valid  77.11%    9.3s
+[0/1 48/1200] lif_res|author|s0|47         valid  69.39%    8.8s
+[0/1 49/1200] lif_res|author|s0|48         valid  73.82%    9.2s
+[0/1 50/1200] lif_res|author|s0|49         valid  72.18%    9.2s
+[0/1 51/1200] lif_res|author|s0|50         valid  80.81%    9.2s
+[0/1 52/1200] lif_res|author|s0|51         valid  81.60%    9.2s
+[0/1 53/1200] lif_res|author|s0|52         valid  46.19%    7.6s
+[0/1 54/1200] lif_res|author|s0|53         valid  60.68%    9.2s
+[0/1 55/1200] lif_res|author|s0|54         valid  61.51%    9.2s
+[0/1 56/1200] lif_res|author|s0|55         valid  69.00%    9.3s
+[0/1 57/1200] lif_res|author|s0|56         valid  38.72%    9.2s
+[0/1 58/1200] lif_res|author|s0|57         valid  66.58%    9.2s
+[0/1 59/1200] lif_res|author|s0|58         valid  53.89%    7.7s
+[0/1 60/1200] lif_res|author|s0|59         valid  66.84%    8.6s
+[0/1 61/1200] lif_res|author|s0|60         valid  65.93%    9.2s
+[0/1 62/1200] lif_res|author|s0|61         valid  52.28%    9.2s
+[0/1 63/1200] lif_res|author|s0|62         valid  69.70%    9.2s
+[0/1 64/1200] lif_res|author|s0|63         valid  69.95%    9.8s
+[0/1 65/1200] lif_res|author|s0|64         valid  76.77%    9.3s
+[0/1 66/1200] lif_res|author|s0|65         valid  69.75%    9.2s
+[0/1 67/1200] lif_res|author|s0|66         valid   0.00%    6.9s
+[0/1 68/1200] lif_res|author|s0|67         valid  64.02%    8.6s
+[0/1 69/1200] lif_res|author|s0|68         valid  65.02%    9.3s
+[0/1 70/1200] lif_res|author|s0|69         valid  59.72%    8.3s
+[0/1 71/1200] lif_res|author|s0|70         valid  70.18%    9.2s
+[0/1 72/1200] lif_res|author|s0|71         valid  72.63%    9.3s
+[0/1 73/1200] lif_res|author|s0|72         valid   0.00%    6.9s
+[0/1 74/1200] lif_res|author|s0|73         valid  75.16%    9.3s
+[0/1 75/1200] lif_res|author|s0|74         valid  74.02%    9.2s
+[0/1 76/1200] lif_res|author|s0|75         valid  72.58%    9.2s
+[0/1 77/1200] lif_res|author|s0|76         valid  70.61%    9.3s
+[0/1 78/1200] lif_res|author|s0|77         valid  50.65%    9.2s
+[0/1 79/1200] lif_res|author|s0|78         valid  60.25%    8.4s
+[0/1 80/1200] lif_res|author|s0|79         valid  73.39%    9.2s
+[0/1 81/1200] lif_res|author|s0|80         valid  68.49%    9.2s
+[0/1 82/1200] lif_res|author|s0|81         valid  60.54%    8.5s
+[0/1 83/1200] lif_res|author|s0|82         valid   0.00%    6.8s
+[0/1 84/1200] lif_res|author|s0|83         valid  65.09%    9.0s
+[0/1 85/1200] lif_res|author|s0|84         valid  67.28%    9.2s
+[0/1 86/1200] lif_res|author|s0|85         valid  64.26%    9.2s
+[0/1 87/1200] lif_res|author|s0|86         valid   0.00%    6.9s
+[0/1 88/1200] lif_res|author|s0|87         valid   0.00%    6.9s
+[0/1 89/1200] lif_res|author|s0|88         valid  62.16%    9.3s
+[0/1 90/1200] lif_res|author|s0|89         valid   0.00%    6.8s
+[0/1 91/1200] lif_res|author|s0|90         valid  78.89%    9.2s
+[0/1 92/1200] lif_res|author|s0|91         valid  70.00%    9.1s
+[0/1 93/1200] lif_res|author|s0|92         valid  74.25%    9.3s
+[0/1 94/1200] lif_res|author|s0|93         valid   0.00%    6.8s
+[0/1 95/1200] lif_res|author|s0|94         valid   0.00%    6.8s
+[0/1 96/1200] lif_res|author|s0|95         valid  72.42%    9.1s
+[0/1 97/1200] lif_res|author|s0|96         valid   0.00%    6.8s
+[0/1 98/1200] lif_res|author|s0|97         valid  74.98%    9.2s
+[0/1 99/1200] lif_res|author|s0|98         valid  80.32%    9.2s
+[0/1 100/1200] lif_res|author|s0|99         valid  68.12%    9.2s
+[0/1 101/1200] lif_res|author|s1|0          valid  54.46%    8.9s
+[0/1 102/1200] lif_res|author|s1|1          valid  61.47%    9.2s
+[0/1 103/1200] lif_res|author|s1|2          valid   0.00%    6.8s
+[0/1 104/1200] lif_res|author|s1|3          valid  61.68%    9.1s
+[0/1 105/1200] lif_res|author|s1|4          valid  69.18%    9.1s
+[0/1 106/1200] lif_res|author|s1|5          valid  49.96%    7.6s
+[0/1 107/1200] lif_res|author|s1|6          valid  75.19%    9.2s
+[0/1 108/1200] lif_res|author|s1|7          valid   0.00%    6.8s
+[0/1 109/1200] lif_res|author|s1|8          valid  75.53%    9.2s
+[0/1 110/1200] lif_res|author|s1|9          valid  58.18%    9.2s
+[0/1 111/1200] lif_res|author|s1|10         valid   0.00%    6.9s
+[0/1 112/1200] lif_res|author|s1|11         valid  37.63%    8.3s
+[0/1 113/1200] lif_res|author|s1|12         valid  64.74%    9.2s
+[0/1 114/1200] lif_res|author|s1|13         valid  69.09%    9.1s
+[0/1 115/1200] lif_res|author|s1|14         valid  73.26%    9.3s
+[0/1 116/1200] lif_res|author|s1|15         valid  65.65%    8.8s
+[0/1 117/1200] lif_res|author|s1|16         valid   0.00%    6.8s
+[0/1 118/1200] lif_res|author|s1|17         valid  74.53%    9.2s
+[0/1 119/1200] lif_res|author|s1|18         valid  57.25%    9.2s
+[0/1 120/1200] lif_res|author|s1|19         valid   0.00%    6.8s
+[0/1 121/1200] lif_res|author|s1|20         valid  67.91%    9.2s
+[0/1 122/1200] lif_res|author|s1|21         valid  69.82%    9.0s
+[0/1 123/1200] lif_res|author|s1|22         valid  67.30%    8.5s
+[0/1 124/1200] lif_res|author|s1|23         valid   0.00%    6.9s
+[0/1 125/1200] lif_res|author|s1|24         valid  76.47%    9.2s
+[0/1 126/1200] lif_res|author|s1|25         valid  60.16%    8.3s
+[0/1 127/1200] lif_res|author|s1|26         valid  68.63%    9.3s
+[0/1 128/1200] lif_res|author|s1|27         valid  69.95%    9.2s
+[0/1 129/1200] lif_res|author|s1|28         valid  53.70%    9.2s
+[0/1 130/1200] lif_res|author|s1|29         valid  67.75%    9.2s
+[0/1 131/1200] lif_res|author|s1|30         valid  48.60%    9.2s
+[0/1 132/1200] lif_res|author|s1|31         valid  64.32%    9.2s
+[0/1 133/1200] lif_res|author|s1|32         valid  45.28%    9.2s
+[0/1 134/1200] lif_res|author|s1|33         valid  76.37%    9.2s
+[0/1 135/1200] lif_res|author|s1|34         valid  77.19%    9.2s
+[0/1 136/1200] lif_res|author|s1|35         valid  77.28%    9.2s
+[0/1 137/1200] lif_res|author|s1|36         valid  77.05%    9.1s
+[0/1 138/1200] lif_res|author|s1|37         valid   0.00%    6.8s
+[0/1 139/1200] lif_res|author|s1|38         valid  74.77%    9.2s
+[0/1 140/1200] lif_res|author|s1|39         valid  63.67%    8.4s
+[0/1 141/1200] lif_res|author|s1|40         valid  67.37%    8.7s
+[0/1 142/1200] lif_res|author|s1|41         valid  59.54%    8.2s
+[0/1 143/1200] lif_res|author|s1|42         valid  70.63%    9.2s
+[0/1 144/1200] lif_res|author|s1|43         valid  70.54%    9.2s
+[0/1 145/1200] lif_res|author|s1|44         valid   0.00%    6.8s
+[0/1 146/1200] lif_res|author|s1|45         valid  44.18%    9.1s
+[0/1 147/1200] lif_res|author|s1|46         valid  45.11%    9.1s
+[0/1 148/1200] lif_res|author|s1|47         valid   0.00%    6.8s
+[0/1 149/1200] lif_res|author|s1|48         valid  54.07%    8.0s
+[0/1 150/1200] lif_res|author|s1|49         valid   0.00%    6.8s
+[0/1 151/1200] lif_res|author|s1|50         valid  70.70%    9.2s
+[0/1 152/1200] lif_res|author|s1|51         valid   0.00%    6.8s
+[0/1 153/1200] lif_res|author|s1|52         valid  73.28%    9.1s
+[0/1 154/1200] lif_res|author|s1|53         valid  77.40%    9.2s
+[0/1 155/1200] lif_res|author|s1|54         valid  74.14%    9.2s
+[0/1 156/1200] lif_res|author|s1|55         valid  52.72%    9.2s
+[0/1 157/1200] lif_res|author|s1|56         valid  77.19%    9.1s
+[0/1 158/1200] lif_res|author|s1|57         valid  73.51%    9.1s
+[0/1 159/1200] lif_res|author|s1|58         valid  43.16%    7.5s
+[0/1 160/1200] lif_res|author|s1|59         valid  77.81%    9.2s
+[0/1 161/1200] lif_res|author|s1|60         valid  68.86%    9.2s
+[0/1 162/1200] lif_res|author|s1|61         valid  78.79%    9.2s
+[0/1 163/1200] lif_res|author|s1|62         valid  70.67%    9.2s
+[0/1 164/1200] lif_res|author|s1|63         valid  71.28%    9.2s
+[0/1 165/1200] lif_res|author|s1|64         valid  63.98%    9.2s
+[0/1 166/1200] lif_res|author|s1|65         valid  75.84%    9.3s
+[0/1 167/1200] lif_res|author|s1|66         valid  74.02%    9.3s
+[0/1 168/1200] lif_res|author|s1|67         valid  66.98%    8.8s
+[0/1 169/1200] lif_res|author|s1|68         valid  48.77%    9.2s
+[0/1 170/1200] lif_res|author|s1|69         valid  78.77%    9.2s
+[0/1 171/1200] lif_res|author|s1|70         valid  59.37%    8.0s
+[0/1 172/1200] lif_res|author|s1|71         valid  67.39%    9.2s
+[0/1 173/1200] lif_res|author|s1|72         valid  71.14%    9.0s
+[0/1 174/1200] lif_res|author|s1|73         valid  67.09%    9.2s
+[0/1 175/1200] lif_res|author|s1|74         valid  60.07%    9.2s
+[0/1 176/1200] lif_res|author|s1|75         valid  56.25%    9.2s
+[0/1 177/1200] lif_res|author|s1|76         valid  69.02%    9.2s
+[0/1 178/1200] lif_res|author|s1|77         valid  59.65%    9.2s
+[0/1 179/1200] lif_res|author|s1|78         valid  63.02%    8.5s
+[0/1 180/1200] lif_res|author|s1|79         valid  69.96%    9.2s
+[0/1 181/1200] lif_res|author|s1|80         valid  70.54%    9.2s
+[0/1 182/1200] lif_res|author|s1|81         valid  77.60%    9.2s
+[0/1 183/1200] lif_res|author|s1|82         valid  74.19%    9.1s
+[0/1 184/1200] lif_res|author|s1|83         valid   0.00%    6.8s
+[0/1 185/1200] lif_res|author|s1|84         valid  77.28%    9.2s
+[0/1 186/1200] lif_res|author|s1|85         valid  61.63%    9.2s
+[0/1 187/1200] lif_res|author|s1|86         valid  70.02%    9.2s
+[0/1 188/1200] lif_res|author|s1|87         valid  53.07%    9.1s
+[0/1 189/1200] lif_res|author|s1|88         valid  65.05%    9.2s
+[0/1 190/1200] lif_res|author|s1|89         valid  59.56%    9.1s
+[0/1 191/1200] lif_res|author|s1|90         valid  75.30%    9.2s
+[0/1 192/1200] lif_res|author|s1|91         valid   0.00%    6.8s
+[0/1 193/1200] lif_res|author|s1|92         valid  69.68%    9.2s
+[0/1 194/1200] lif_res|author|s1|93         valid  66.44%    9.2s
+[0/1 195/1200] lif_res|author|s1|94         valid  71.70%    9.2s
+[0/1 196/1200] lif_res|author|s1|95         valid  61.51%    9.2s
+[0/1 197/1200] lif_res|author|s1|96         valid   0.00%    6.8s
+[0/1 198/1200] lif_res|author|s1|97         valid  82.05%    9.1s
+[0/1 199/1200] lif_res|author|s1|98         valid  61.39%    9.1s
+[0/1 200/1200] lif_res|author|s1|99         valid  60.68%    7.9s
+[0/1 201/1200] lif_res|author|s2|0          valid  73.84%    9.2s
+[0/1 202/1200] lif_res|author|s2|1          valid  74.88%    9.2s
+[0/1 203/1200] lif_res|author|s2|2          valid  59.46%    8.7s
+[0/1 204/1200] lif_res|author|s2|3          valid  76.05%    9.2s
+[0/1 205/1200] lif_res|author|s2|4          valid  54.72%    7.8s
+[0/1 206/1200] lif_res|author|s2|5          valid  55.63%    9.0s
+[0/1 207/1200] lif_res|author|s2|6          valid  72.32%    9.2s
+[0/1 208/1200] lif_res|author|s2|7          valid  74.12%    9.2s
+[0/1 209/1200] lif_res|author|s2|8          valid  74.98%    9.2s
+[0/1 210/1200] lif_res|author|s2|9          valid  67.67%    9.2s
+[0/1 211/1200] lif_res|author|s2|10         valid  73.82%    9.2s
+[0/1 212/1200] lif_res|author|s2|11         valid   0.00%    6.8s
+[0/1 213/1200] lif_res|author|s2|12         valid  79.70%    9.2s
+[0/1 214/1200] lif_res|author|s2|13         valid  58.79%    9.2s
+[0/1 215/1200] lif_res|author|s2|14         valid  71.88%    9.1s
+[0/1 216/1200] lif_res|author|s2|15         valid  45.84%    7.5s
+[0/1 217/1200] lif_res|author|s2|16         valid   0.00%    6.8s
+[0/1 218/1200] lif_res|author|s2|17         valid  68.33%    9.2s
+[0/1 219/1200] lif_res|author|s2|18         valid  78.28%    9.3s
+[0/1 220/1200] lif_res|author|s2|19         valid  66.82%    8.7s
+[0/1 221/1200] lif_res|author|s2|20         valid  63.61%    9.2s
+[0/1 222/1200] lif_res|author|s2|21         valid   0.00%    6.8s
+[0/1 223/1200] lif_res|author|s2|22         valid  78.82%    9.3s
+[0/1 224/1200] lif_res|author|s2|23         valid  57.68%    9.2s
+[0/1 225/1200] lif_res|author|s2|24         valid  70.02%    9.3s
+[0/1 226/1200] lif_res|author|s2|25         valid  67.40%    9.2s
+[0/1 227/1200] lif_res|author|s2|26         valid   0.00%    6.9s
+[0/1 228/1200] lif_res|author|s2|27         valid  64.35%    9.2s
+[0/1 229/1200] lif_res|author|s2|28         valid  42.32%    8.9s
+[0/1 230/1200] lif_res|author|s2|29         valid  57.49%    9.2s
+[0/1 231/1200] lif_res|author|s2|30         valid  57.28%    9.2s
+[0/1 232/1200] lif_res|author|s2|31         valid   0.00%    6.9s
+[0/1 233/1200] lif_res|author|s2|32         valid  73.09%    9.2s
+[0/1 234/1200] lif_res|author|s2|33         valid  69.56%    9.2s
+[0/1 235/1200] lif_res|author|s2|34         valid   0.00%    6.8s
+[0/1 236/1200] lif_res|author|s2|35         valid  74.98%    9.2s
+[0/1 237/1200] lif_res|author|s2|36         valid  75.04%    9.2s
+[0/1 238/1200] lif_res|author|s2|37         valid  56.65%    9.3s
+[0/1 239/1200] lif_res|author|s2|38         valid  79.09%    9.3s
+[0/1 240/1200] lif_res|author|s2|39         valid  70.18%    9.2s
+[0/1 241/1200] lif_res|author|s2|40         valid  66.72%    9.3s
+[0/1 242/1200] lif_res|author|s2|41         valid   0.00%    6.8s
+[0/1 243/1200] lif_res|author|s2|42         valid   0.00%    6.9s
+[0/1 244/1200] lif_res|author|s2|43         valid  74.37%    9.3s
+[0/1 245/1200] lif_res|author|s2|44         valid  63.00%    9.2s
+[0/1 246/1200] lif_res|author|s2|45         valid  41.89%    7.4s
+[0/1 247/1200] lif_res|author|s2|46         valid  70.04%    8.7s
+[0/1 248/1200] lif_res|author|s2|47         valid   0.00%    6.8s
+[0/1 249/1200] lif_res|author|s2|48         valid  68.44%    9.2s
+[0/1 250/1200] lif_res|author|s2|49         valid  69.16%    9.2s
+[0/1 251/1200] lif_res|author|s2|50         valid   0.00%    6.8s
+[0/1 252/1200] lif_res|author|s2|51         valid  62.44%    9.2s
+[0/1 253/1200] lif_res|author|s2|52         valid  75.79%    9.3s
+[0/1 254/1200] lif_res|author|s2|53         valid  77.72%    9.3s
+[0/1 255/1200] lif_res|author|s2|54         valid  73.32%    9.3s
+[0/1 256/1200] lif_res|author|s2|55         valid  49.02%    9.3s
+[0/1 257/1200] lif_res|author|s2|56         valid  65.35%    8.8s
+[0/1 258/1200] lif_res|author|s2|57         valid  59.58%    9.3s
+[0/1 259/1200] lif_res|author|s2|58         valid  76.12%    9.3s
+[0/1 260/1200] lif_res|author|s2|59         valid   0.00%    6.9s
+[0/1 261/1200] lif_res|author|s2|60         valid  75.44%    9.3s
+[0/1 262/1200] lif_res|author|s2|61         valid  76.91%    9.2s
+[0/1 263/1200] lif_res|author|s2|62         valid  67.33%    9.3s
+[0/1 264/1200] lif_res|author|s2|63         valid   0.00%    6.9s
+[0/1 265/1200] lif_res|author|s2|64         valid  67.77%    9.3s
+[0/1 266/1200] lif_res|author|s2|65         valid   0.00%    6.9s
+[0/1 267/1200] lif_res|author|s2|66         valid  62.39%    8.3s
+[0/1 268/1200] lif_res|author|s2|67         valid  73.81%    9.3s
+[0/1 269/1200] lif_res|author|s2|68         valid  68.21%    9.2s
+[0/1 270/1200] lif_res|author|s2|69         valid   0.00%    6.8s
+[0/1 271/1200] lif_res|author|s2|70         valid  69.95%    9.2s
+[0/1 272/1200] lif_res|author|s2|71         valid  75.68%    9.2s
+[0/1 273/1200] lif_res|author|s2|72         valid  77.19%    9.3s
+[0/1 274/1200] lif_res|author|s2|73         valid  68.23%    9.2s
+[0/1 275/1200] lif_res|author|s2|74         valid   0.00%    6.9s
+[0/1 276/1200] lif_res|author|s2|75         valid  73.49%    9.4s
+[0/1 277/1200] lif_res|author|s2|76         valid  56.12%    8.7s
+[0/1 278/1200] lif_res|author|s2|77         valid  72.33%    9.2s
+[0/1 279/1200] lif_res|author|s2|78         valid  66.86%    9.3s
+[0/1 280/1200] lif_res|author|s2|79         valid  70.82%    9.3s
+[0/1 281/1200] lif_res|author|s2|80         valid  70.30%    9.0s
+[0/1 282/1200] lif_res|author|s2|81         valid  68.26%    8.9s
+[0/1 283/1200] lif_res|author|s2|82         valid   0.00%    6.8s
+[0/1 284/1200] lif_res|author|s2|83         valid  72.19%    9.3s
+[0/1 285/1200] lif_res|author|s2|84         valid  65.07%    8.5s
+[0/1 286/1200] lif_res|author|s2|85         valid  50.25%    7.8s
+[0/1 287/1200] lif_res|author|s2|86         valid  76.28%    9.2s
+[0/1 288/1200] lif_res|author|s2|87         valid  78.77%    9.2s
+[0/1 289/1200] lif_res|author|s2|88         valid  69.67%    9.2s
+[0/1 290/1200] lif_res|author|s2|89         valid  71.32%    9.3s
+[0/1 291/1200] lif_res|author|s2|90         valid   0.00%    6.8s
+[0/1 292/1200] lif_res|author|s2|91         valid  61.51%    9.3s
+[0/1 293/1200] lif_res|author|s2|92         valid  64.25%    9.2s
+[0/1 294/1200] lif_res|author|s2|93         valid  66.84%    8.6s
+[0/1 295/1200] lif_res|author|s2|94         valid  67.61%    9.2s
+[0/1 296/1200] lif_res|author|s2|95         valid  62.33%    9.2s
+[0/1 297/1200] lif_res|author|s2|96         valid  69.72%    9.2s
+[0/1 298/1200] lif_res|author|s2|97         valid  75.53%    9.2s
+[0/1 299/1200] lif_res|author|s2|98         valid   0.00%    6.8s
+[0/1 300/1200] lif_res|author|s2|99         valid  41.88%    9.2s
+[0/1 301/1200] lif_res|wide|s0|0            valid  80.88%    9.2s
+[0/1 302/1200] lif_res|wide|s0|1            valid  77.49%    9.2s
+[0/1 303/1200] lif_res|wide|s0|2            valid  62.12%    9.2s
+[0/1 304/1200] lif_res|wide|s0|3            valid  63.44%    9.1s
+[0/1 305/1200] lif_res|wide|s0|4            valid  79.25%    9.2s
+[0/1 306/1200] lif_res|wide|s0|5            valid  74.25%    9.2s
+[0/1 307/1200] lif_res|wide|s0|6            valid  78.35%    9.2s
+[0/1 308/1200] lif_res|wide|s0|7            valid  66.30%    9.2s
+[0/1 309/1200] lif_res|wide|s0|8            valid  77.05%    9.3s
+[0/1 310/1200] lif_res|wide|s0|9            valid  69.70%    9.4s
+[0/1 311/1200] lif_res|wide|s0|10           valid  18.49%    9.3s
+[0/1 312/1200] lif_res|wide|s0|11           valid  77.93%    9.3s
+[0/1 313/1200] lif_res|wide|s0|12           valid  66.77%    9.0s
+[0/1 314/1200] lif_res|wide|s0|13           valid  61.05%    9.2s
+[0/1 315/1200] lif_res|wide|s0|14           valid  66.56%    9.2s
+[0/1 316/1200] lif_res|wide|s0|15           valid  53.68%    9.3s
+[0/1 317/1200] lif_res|wide|s0|16           valid  82.46%    9.2s
+[0/1 318/1200] lif_res|wide|s0|17           valid  58.98%    9.2s
+[0/1 319/1200] lif_res|wide|s0|18           valid  60.19%    8.0s
+[0/1 320/1200] lif_res|wide|s0|19           valid  63.63%    9.2s
+[0/1 321/1200] lif_res|wide|s0|20           valid  65.61%    9.2s
+[0/1 322/1200] lif_res|wide|s0|21           valid  73.39%    9.2s
+[0/1 323/1200] lif_res|wide|s0|22           valid  49.74%    9.1s
+[0/1 324/1200] lif_res|wide|s0|23           valid  66.11%    9.2s
+[0/1 325/1200] lif_res|wide|s0|24           valid  48.51%    8.1s
+[0/1 326/1200] lif_res|wide|s0|25           valid  75.91%    9.2s
+[0/1 327/1200] lif_res|wide|s0|26           valid  75.09%    9.2s
+[0/1 328/1200] lif_res|wide|s0|27           valid  66.96%    9.2s
+[0/1 329/1200] lif_res|wide|s0|28           valid  74.54%    9.2s
+[0/1 330/1200] lif_res|wide|s0|29           valid  66.25%    9.2s
+[0/1 331/1200] lif_res|wide|s0|30           valid  65.79%    9.2s
+[0/1 332/1200] lif_res|wide|s0|31           valid  79.60%    9.2s
+[0/1 333/1200] lif_res|wide|s0|32           valid  42.79%    7.6s
+[0/1 334/1200] lif_res|wide|s0|33           valid  57.56%    9.2s
+[0/1 335/1200] lif_res|wide|s0|34           valid  68.44%    9.2s
+[0/1 336/1200] lif_res|wide|s0|35           valid  76.95%    9.1s
+[0/1 337/1200] lif_res|wide|s0|36           valid  57.37%    9.1s
+[0/1 338/1200] lif_res|wide|s0|37           valid  53.37%    9.1s
+[0/1 339/1200] lif_res|wide|s0|38           valid  58.86%    9.2s
+[0/1 340/1200] lif_res|wide|s0|39           valid  79.44%    9.3s
+[0/1 341/1200] lif_res|wide|s0|40           valid  72.05%    9.2s
+[0/1 342/1200] lif_res|wide|s0|41           valid  57.14%    9.1s
+[0/1 343/1200] lif_res|wide|s0|42           valid  75.14%    9.2s
+[0/1 344/1200] lif_res|wide|s0|43           valid  74.04%    9.2s
+[0/1 345/1200] lif_res|wide|s0|44           valid  83.30%    9.2s
+[0/1 346/1200] lif_res|wide|s0|45           valid  66.60%    9.2s
+[0/1 347/1200] lif_res|wide|s0|46           valid  71.49%    9.2s
+[0/1 348/1200] lif_res|wide|s0|47           valid  58.04%    9.2s
+[0/1 349/1200] lif_res|wide|s0|48           valid  51.46%    7.8s
+[0/1 350/1200] lif_res|wide|s0|49           valid  45.93%    9.1s
+[0/1 351/1200] lif_res|wide|s0|50           valid  77.98%    9.2s
+[0/1 352/1200] lif_res|wide|s0|51           valid  65.12%    9.2s
+[0/1 353/1200] lif_res|wide|s0|52           valid  75.56%    9.2s
+[0/1 354/1200] lif_res|wide|s0|53           valid  47.65%    9.2s
+[0/1 355/1200] lif_res|wide|s0|54           valid  81.40%    9.2s
+[0/1 356/1200] lif_res|wide|s0|55           valid  80.05%    9.2s
+[0/1 357/1200] lif_res|wide|s0|56           valid  63.81%    9.2s
+[0/1 358/1200] lif_res|wide|s0|57           valid  71.02%    9.3s
+[0/1 359/1200] lif_res|wide|s0|58           valid  81.47%    9.2s
+[0/1 360/1200] lif_res|wide|s0|59           valid  62.00%    9.1s
+[0/1 361/1200] lif_res|wide|s0|60           valid  79.98%    9.2s
+[0/1 362/1200] lif_res|wide|s0|61           valid  55.11%    9.1s
+[0/1 363/1200] lif_res|wide|s0|62           valid  60.65%    9.2s
+[0/1 364/1200] lif_res|wide|s0|63           valid  74.00%    9.5s
+[0/1 365/1200] lif_res|wide|s0|64           valid  70.67%    9.4s
+[0/1 366/1200] lif_res|wide|s0|65           valid  68.77%    9.8s
+[0/1 367/1200] lif_res|wide|s0|66           valid  67.18%    9.4s
+[0/1 368/1200] lif_res|wide|s0|67           valid  62.04%    9.2s
+[0/1 369/1200] lif_res|wide|s0|68           valid  78.23%    9.3s
+[0/1 370/1200] lif_res|wide|s0|69           valid  71.26%    9.2s
+[0/1 371/1200] lif_res|wide|s0|70           valid  31.21%    9.2s
+[0/1 372/1200] lif_res|wide|s0|71           valid  70.39%    9.2s
+[0/1 373/1200] lif_res|wide|s0|72           valid  56.86%    9.2s
+[0/1 374/1200] lif_res|wide|s0|73           valid  70.75%    9.2s
+[0/1 375/1200] lif_res|wide|s0|74           valid  77.04%    9.3s
+[0/1 376/1200] lif_res|wide|s0|75           valid  67.42%    9.2s
+[0/1 377/1200] lif_res|wide|s0|76           valid  65.02%    9.2s
+[0/1 378/1200] lif_res|wide|s0|77           valid  58.70%    8.3s
+[0/1 379/1200] lif_res|wide|s0|78           valid  76.98%    9.3s
+[0/1 380/1200] lif_res|wide|s0|79           valid  61.75%    8.9s
+[0/1 381/1200] lif_res|wide|s0|80           valid  75.07%    9.1s
+[0/1 382/1200] lif_res|wide|s0|81           valid  75.72%    9.3s
+[0/1 383/1200] lif_res|wide|s0|82           valid  63.79%    9.3s
+[0/1 384/1200] lif_res|wide|s0|83           valid  66.88%    9.2s
+[0/1 385/1200] lif_res|wide|s0|84           valid  61.61%    9.3s
+[0/1 386/1200] lif_res|wide|s0|85           valid  77.19%    9.2s
+[0/1 387/1200] lif_res|wide|s0|86           valid  52.04%    9.2s
+[0/1 388/1200] lif_res|wide|s0|87           valid  84.40%    9.2s
+[0/1 389/1200] lif_res|wide|s0|88           valid  62.89%    9.2s
+[0/1 390/1200] lif_res|wide|s0|89           valid  62.96%    9.1s
+[0/1 391/1200] lif_res|wide|s0|90           valid  70.84%    9.2s
+[0/1 392/1200] lif_res|wide|s0|91           valid  77.68%    9.2s
+[0/1 393/1200] lif_res|wide|s0|92           valid  58.26%    9.2s
+[0/1 394/1200] lif_res|wide|s0|93           valid  60.46%    9.2s
+[0/1 395/1200] lif_res|wide|s0|94           valid  65.05%    9.2s
+[0/1 396/1200] lif_res|wide|s0|95           valid  74.11%    9.2s
+[0/1 397/1200] lif_res|wide|s0|96           valid  73.18%    9.3s
+[0/1 398/1200] lif_res|wide|s0|97           valid  58.75%    9.2s
+[0/1 399/1200] lif_res|wide|s0|98           valid  57.91%    9.2s
+[0/1 400/1200] lif_res|wide|s0|99           valid  67.51%    9.2s
+[0/1 401/1200] lif_res|wide|s1|0            valid  73.33%    9.2s
+[0/1 402/1200] lif_res|wide|s1|1            valid  74.75%    9.1s
+[0/1 403/1200] lif_res|wide|s1|2            valid  68.30%    9.2s
+[0/1 404/1200] lif_res|wide|s1|3            valid  68.19%    9.2s
+[0/1 405/1200] lif_res|wide|s1|4            valid  30.09%    7.4s
+[0/1 406/1200] lif_res|wide|s1|5            valid  78.79%    9.2s
+[0/1 407/1200] lif_res|wide|s1|6            valid  73.40%    9.2s
+[0/1 408/1200] lif_res|wide|s1|7            valid  67.21%    8.8s
+[0/1 409/1200] lif_res|wide|s1|8            valid  75.74%    9.2s
+[0/1 410/1200] lif_res|wide|s1|9            valid  58.49%    8.2s
+[0/1 411/1200] lif_res|wide|s1|10           valid  62.21%    9.2s
+[0/1 412/1200] lif_res|wide|s1|11           valid  58.28%    8.0s
+[0/1 413/1200] lif_res|wide|s1|12           valid  64.12%    9.2s
+[0/1 414/1200] lif_res|wide|s1|13           valid  60.11%    9.2s
+[0/1 415/1200] lif_res|wide|s1|14           valid  79.37%    9.3s
+[0/1 416/1200] lif_res|wide|s1|15           valid  69.74%    9.2s
+[0/1 417/1200] lif_res|wide|s1|16           valid  69.09%    9.2s
+[0/1 418/1200] lif_res|wide|s1|17           valid  60.47%    9.2s
+[0/1 419/1200] lif_res|wide|s1|18           valid  64.61%    8.0s
+[0/1 420/1200] lif_res|wide|s1|19           valid  64.16%    9.1s
+[0/1 421/1200] lif_res|wide|s1|20           valid  70.33%    9.2s
+[0/1 422/1200] lif_res|wide|s1|21           valid  59.14%    8.5s
+[0/1 423/1200] lif_res|wide|s1|22           valid  69.19%    9.2s
+[0/1 424/1200] lif_res|wide|s1|23           valid  61.12%    9.2s
+[0/1 425/1200] lif_res|wide|s1|24           valid  64.54%    9.2s
+[0/1 426/1200] lif_res|wide|s1|25           valid  62.23%    8.8s
+[0/1 427/1200] lif_res|wide|s1|26           valid  60.09%    9.1s
+[0/1 428/1200] lif_res|wide|s1|27           valid  68.82%    9.2s
+[0/1 429/1200] lif_res|wide|s1|28           valid  77.53%    9.1s
+[0/1 430/1200] lif_res|wide|s1|29           valid  58.93%    8.7s
+[0/1 431/1200] lif_res|wide|s1|30           valid  70.23%    9.2s
+[0/1 432/1200] lif_res|wide|s1|31           valid  81.21%    9.2s
+[0/1 433/1200] lif_res|wide|s1|32           valid  73.70%    9.2s
+[0/1 434/1200] lif_res|wide|s1|33           valid  80.05%    9.2s
+[0/1 435/1200] lif_res|wide|s1|34           valid  71.09%    9.2s
+[0/1 436/1200] lif_res|wide|s1|35           valid  70.42%    9.2s
+[0/1 437/1200] lif_res|wide|s1|36           valid  61.30%    9.2s
+[0/1 438/1200] lif_res|wide|s1|37           valid  43.96%    8.7s
+[0/1 439/1200] lif_res|wide|s1|38           valid  71.09%    9.2s
+[0/1 440/1200] lif_res|wide|s1|39           valid  79.61%    9.2s
+[0/1 441/1200] lif_res|wide|s1|40           valid  78.02%    9.2s
+[0/1 442/1200] lif_res|wide|s1|41           valid  69.40%    9.2s
+[0/1 443/1200] lif_res|wide|s1|42           valid  78.95%    9.1s
+[0/1 444/1200] lif_res|wide|s1|43           valid  66.53%    9.2s
+[0/1 445/1200] lif_res|wide|s1|44           valid  61.04%    9.0s
+[0/1 446/1200] lif_res|wide|s1|45           valid  70.68%    9.2s
+[0/1 447/1200] lif_res|wide|s1|46           valid  86.19%    9.1s
+[0/1 448/1200] lif_res|wide|s1|47           valid  48.81%    8.0s
+[0/1 449/1200] lif_res|wide|s1|48           valid  56.00%    7.9s
+[0/1 450/1200] lif_res|wide|s1|49           valid  68.21%    9.2s
+[0/1 451/1200] lif_res|wide|s1|50           valid  70.37%    9.2s
+[0/1 452/1200] lif_res|wide|s1|51           valid  73.35%    9.1s
+[0/1 453/1200] lif_res|wide|s1|52           valid  75.88%    9.2s
+[0/1 454/1200] lif_res|wide|s1|53           valid  63.12%    9.1s
+[0/1 455/1200] lif_res|wide|s1|54           valid  52.09%    8.5s
+[0/1 456/1200] lif_res|wide|s1|55           valid  68.11%    9.1s
+[0/1 457/1200] lif_res|wide|s1|56           valid  58.14%    9.2s
+[0/1 458/1200] lif_res|wide|s1|57           valid  56.42%    8.8s
+[0/1 459/1200] lif_res|wide|s1|58           valid  70.18%    9.1s
+[0/1 460/1200] lif_res|wide|s1|59           valid  80.30%    9.2s
+[0/1 461/1200] lif_res|wide|s1|60           valid  75.77%    9.2s
+[0/1 462/1200] lif_res|wide|s1|61           valid  70.18%    9.2s
+[0/1 463/1200] lif_res|wide|s1|62           valid  52.25%    9.2s
+[0/1 464/1200] lif_res|wide|s1|63           valid  68.07%    9.2s
+[0/1 465/1200] lif_res|wide|s1|64           valid  79.79%    9.2s
+[0/1 466/1200] lif_res|wide|s1|65           valid  77.98%    9.2s
+[0/1 467/1200] lif_res|wide|s1|66           valid  59.02%    9.2s
+[0/1 468/1200] lif_res|wide|s1|67           valid  54.26%    9.2s
+[0/1 469/1200] lif_res|wide|s1|68           valid  53.33%    9.2s
+[0/1 470/1200] lif_res|wide|s1|69           valid  64.72%    9.2s
+[0/1 471/1200] lif_res|wide|s1|70           valid  78.77%    9.2s
+[0/1 472/1200] lif_res|wide|s1|71           valid  75.40%    9.2s
+[0/1 473/1200] lif_res|wide|s1|72           valid  59.88%    8.3s
+[0/1 474/1200] lif_res|wide|s1|73           valid  77.21%    9.2s
+[0/1 475/1200] lif_res|wide|s1|74           valid  60.67%    8.4s
+[0/1 476/1200] lif_res|wide|s1|75           valid  85.05%    9.2s
+[0/1 477/1200] lif_res|wide|s1|76           valid  48.26%    9.1s
+[0/1 478/1200] lif_res|wide|s1|77           valid  67.93%    9.2s
+[0/1 479/1200] lif_res|wide|s1|78           valid  51.96%    9.1s
+[0/1 480/1200] lif_res|wide|s1|79           valid  44.51%    8.3s
+[0/1 481/1200] lif_res|wide|s1|80           valid  60.46%    9.2s
+[0/1 482/1200] lif_res|wide|s1|81           valid  73.30%    9.2s
+[0/1 483/1200] lif_res|wide|s1|82           valid  69.58%    9.2s
+[0/1 484/1200] lif_res|wide|s1|83           valid  51.47%    9.2s
+[0/1 485/1200] lif_res|wide|s1|84           valid  81.18%    9.2s
+[0/1 486/1200] lif_res|wide|s1|85           valid  57.89%    7.9s
+[0/1 487/1200] lif_res|wide|s1|86           valid  71.82%    9.2s
+[0/1 488/1200] lif_res|wide|s1|87           valid  63.18%    9.2s
+[0/1 489/1200] lif_res|wide|s1|88           valid  30.70%    9.2s
+[0/1 490/1200] lif_res|wide|s1|89           valid  74.19%    9.2s
+[0/1 491/1200] lif_res|wide|s1|90           valid  45.26%    9.1s
+[0/1 492/1200] lif_res|wide|s1|91           valid  81.02%    9.2s
+[0/1 493/1200] lif_res|wide|s1|92           valid  66.65%    9.0s
+[0/1 494/1200] lif_res|wide|s1|93           valid  54.30%    8.6s
+[0/1 495/1200] lif_res|wide|s1|94           valid  79.30%    9.2s
+[0/1 496/1200] lif_res|wide|s1|95           valid  67.18%    9.2s
+[0/1 497/1200] lif_res|wide|s1|96           valid  82.14%    9.2s
+[0/1 498/1200] lif_res|wide|s1|97           valid  80.39%    9.3s
+[0/1 499/1200] lif_res|wide|s1|98           valid  53.04%    9.2s
+[0/1 500/1200] lif_res|wide|s1|99           valid  59.89%    9.2s
+[0/1 501/1200] lif_res|wide|s2|0            valid  63.21%    9.2s
+[0/1 502/1200] lif_res|wide|s2|1            valid  75.75%    9.3s
+[0/1 503/1200] lif_res|wide|s2|2            valid  77.89%    9.3s
+[0/1 504/1200] lif_res|wide|s2|3            valid  74.00%    9.2s
+[0/1 505/1200] lif_res|wide|s2|4            valid  82.95%    9.2s
+[0/1 506/1200] lif_res|wide|s2|5            valid  59.49%    9.2s
+[0/1 507/1200] lif_res|wide|s2|6            valid  66.75%    9.2s
+[0/1 508/1200] lif_res|wide|s2|7            valid  72.02%    9.2s
+[0/1 509/1200] lif_res|wide|s2|8            valid  75.11%    9.2s
+[0/1 510/1200] lif_res|wide|s2|9            valid  75.07%    9.2s
+[0/1 511/1200] lif_res|wide|s2|10           valid  55.40%    8.1s
+[0/1 512/1200] lif_res|wide|s2|11           valid  40.74%    8.0s
+[0/1 513/1200] lif_res|wide|s2|12           valid  63.79%    9.2s
+[0/1 514/1200] lif_res|wide|s2|13           valid  77.19%    9.2s
+[0/1 515/1200] lif_res|wide|s2|14           valid  80.18%    9.2s
+[0/1 516/1200] lif_res|wide|s2|15           valid  61.18%    9.2s
+[0/1 517/1200] lif_res|wide|s2|16           valid  53.49%    8.3s
+[0/1 518/1200] lif_res|wide|s2|17           valid  84.82%    9.3s
+[0/1 519/1200] lif_res|wide|s2|18           valid  56.72%    9.3s
+[0/1 520/1200] lif_res|wide|s2|19           valid  75.70%    9.2s
+[0/1 521/1200] lif_res|wide|s2|20           valid  71.58%    9.2s
+[0/1 522/1200] lif_res|wide|s2|21           valid  57.02%    8.6s
+[0/1 523/1200] lif_res|wide|s2|22           valid  71.32%    9.2s
+[0/1 524/1200] lif_res|wide|s2|23           valid  71.11%    9.2s
+[0/1 525/1200] lif_res|wide|s2|24           valid  80.86%    9.2s
+[0/1 526/1200] lif_res|wide|s2|25           valid  59.98%    9.2s
+[0/1 527/1200] lif_res|wide|s2|26           valid  74.95%    9.1s
+[0/1 528/1200] lif_res|wide|s2|27           valid  65.42%    8.5s
+[0/1 529/1200] lif_res|wide|s2|28           valid  65.67%    8.5s
+[0/1 530/1200] lif_res|wide|s2|29           valid  79.32%    9.2s
+[0/1 531/1200] lif_res|wide|s2|30           valid  66.60%    9.1s
+[0/1 532/1200] lif_res|wide|s2|31           valid  73.68%    9.2s
+[0/1 533/1200] lif_res|wide|s2|32           valid  67.98%    9.2s
+[0/1 534/1200] lif_res|wide|s2|33           valid  70.54%    9.1s
+[0/1 535/1200] lif_res|wide|s2|34           valid  73.00%    9.2s
+[0/1 536/1200] lif_res|wide|s2|35           valid  58.56%    9.2s
+[0/1 537/1200] lif_res|wide|s2|36           valid  62.46%    9.2s
+[0/1 538/1200] lif_res|wide|s2|37           valid  64.72%    9.2s
+[0/1 539/1200] lif_res|wide|s2|38           valid  71.86%    9.2s
+[0/1 540/1200] lif_res|wide|s2|39           valid  54.21%    8.4s
+[0/1 541/1200] lif_res|wide|s2|40           valid  74.51%    9.2s
+[0/1 542/1200] lif_res|wide|s2|41           valid  50.86%    9.2s
+[0/1 543/1200] lif_res|wide|s2|42           valid  62.25%    9.2s
+[0/1 544/1200] lif_res|wide|s2|43           valid  58.07%    9.2s
+[0/1 545/1200] lif_res|wide|s2|44           valid  77.61%    9.2s
+[0/1 546/1200] lif_res|wide|s2|45           valid  67.81%    9.2s
+[0/1 547/1200] lif_res|wide|s2|46           valid  35.33%    9.2s
+[0/1 548/1200] lif_res|wide|s2|47           valid  73.04%    9.2s
+[0/1 549/1200] lif_res|wide|s2|48           valid  56.02%    8.0s
+[0/1 550/1200] lif_res|wide|s2|49           valid  60.63%    9.2s
+[0/1 551/1200] lif_res|wide|s2|50           valid  46.51%    9.2s
+[0/1 552/1200] lif_res|wide|s2|51           valid  52.33%    9.1s
+[0/1 553/1200] lif_res|wide|s2|52           valid  75.33%    9.2s
+[0/1 554/1200] lif_res|wide|s2|53           valid  71.18%    9.2s
+[0/1 555/1200] lif_res|wide|s2|54           valid  82.00%    9.2s
+[0/1 556/1200] lif_res|wide|s2|55           valid  38.42%    7.4s
+[0/1 557/1200] lif_res|wide|s2|56           valid  61.54%    9.2s
+[0/1 558/1200] lif_res|wide|s2|57           valid  83.35%    9.2s
+[0/1 559/1200] lif_res|wide|s2|58           valid  83.33%    9.3s
+[0/1 560/1200] lif_res|wide|s2|59           valid  57.91%    9.2s
+[0/1 561/1200] lif_res|wide|s2|60           valid  57.49%    9.2s
+[0/1 562/1200] lif_res|wide|s2|61           valid  83.02%    9.2s
+[0/1 563/1200] lif_res|wide|s2|62           valid  73.58%    9.2s
+[0/1 564/1200] lif_res|wide|s2|63           valid  49.46%    7.8s
+[0/1 565/1200] lif_res|wide|s2|64           valid  73.98%    9.3s
+[0/1 566/1200] lif_res|wide|s2|65           valid  81.37%    9.2s
+[0/1 567/1200] lif_res|wide|s2|66           valid  64.16%    9.2s
+[0/1 568/1200] lif_res|wide|s2|67           valid  60.54%    9.0s
+[0/1 569/1200] lif_res|wide|s2|68           valid  67.74%    9.2s
+[0/1 570/1200] lif_res|wide|s2|69           valid  63.93%    8.9s
+[0/1 571/1200] lif_res|wide|s2|70           valid  57.07%    8.7s
+[0/1 572/1200] lif_res|wide|s2|71           valid  81.88%    9.2s
+[0/1 573/1200] lif_res|wide|s2|72           valid  65.65%    9.2s
+[0/1 574/1200] lif_res|wide|s2|73           valid  76.75%    9.2s
+[0/1 575/1200] lif_res|wide|s2|74           valid  45.05%    9.0s
+[0/1 576/1200] lif_res|wide|s2|75           valid  77.11%    9.2s
+[0/1 577/1200] lif_res|wide|s2|76           valid  68.32%    9.3s
+[0/1 578/1200] lif_res|wide|s2|77           valid  70.51%    9.2s
+[0/1 579/1200] lif_res|wide|s2|78           valid  59.54%    8.6s
+[0/1 580/1200] lif_res|wide|s2|79           valid  64.30%    9.2s
+[0/1 581/1200] lif_res|wide|s2|80           valid  58.79%    9.2s
+[0/1 582/1200] lif_res|wide|s2|81           valid  73.58%    8.9s
+[0/1 583/1200] lif_res|wide|s2|82           valid  61.98%    9.2s
+[0/1 584/1200] lif_res|wide|s2|83           valid  79.33%    9.2s
+[0/1 585/1200] lif_res|wide|s2|84           valid  56.23%    8.1s
+[0/1 586/1200] lif_res|wide|s2|85           valid  83.09%    9.2s
+[0/1 587/1200] lif_res|wide|s2|86           valid  61.16%    9.2s
+[0/1 588/1200] lif_res|wide|s2|87           valid  55.09%    9.2s
+[0/1 589/1200] lif_res|wide|s2|88           valid  79.98%    9.2s
+[0/1 590/1200] lif_res|wide|s2|89           valid  79.00%    9.2s
+[0/1 591/1200] lif_res|wide|s2|90           valid  64.60%    9.2s
+[0/1 592/1200] lif_res|wide|s2|91           valid  50.21%    9.2s
+[0/1 593/1200] lif_res|wide|s2|92           valid  74.91%    9.1s
+[0/1 594/1200] lif_res|wide|s2|93           valid  37.81%    9.2s
+[0/1 595/1200] lif_res|wide|s2|94           valid  70.96%    9.2s
+[0/1 596/1200] lif_res|wide|s2|95           valid  53.60%    9.2s
+[0/1 597/1200] lif_res|wide|s2|96           valid  52.51%    8.1s
+[0/1 598/1200] lif_res|wide|s2|97           valid  58.23%    9.2s
+[0/1 599/1200] lif_res|wide|s2|98           valid  44.72%    8.4s
+[0/1 600/1200] lif_res|wide|s2|99           valid  69.79%    9.2s
+[0/1 601/1200] hrf_res|author|s0|0          valid  83.07%    9.1s
+[0/1 602/1200] hrf_res|author|s0|1          valid  84.77%    9.3s
+[0/1 603/1200] hrf_res|author|s0|2          valid  90.11%    9.8s
+[0/1 604/1200] hrf_res|author|s0|3          valid  92.86%    9.8s
+[0/1 605/1200] hrf_res|author|s0|4          valid  79.14%    8.6s
+[0/1 606/1200] hrf_res|author|s0|5          valid  89.67%    9.9s
+[0/1 607/1200] hrf_res|author|s0|6          valid  94.51%    9.9s
+[0/1 608/1200] hrf_res|author|s0|7          valid  70.35%    9.0s
+[0/1 609/1200] hrf_res|author|s0|8          valid  86.39%    9.8s
+[0/1 610/1200] hrf_res|author|s0|9          valid  90.86%    9.9s
+[0/1 611/1200] hrf_res|author|s0|10         valid  88.25%    9.8s
+[0/1 612/1200] hrf_res|author|s0|11         valid  70.49%    8.3s
+[0/1 613/1200] hrf_res|author|s0|12         valid  72.81%    9.9s
+[0/1 614/1200] hrf_res|author|s0|13         valid  86.32%    9.8s
+[0/1 615/1200] hrf_res|author|s0|14         valid  77.37%    8.6s
+[0/1 616/1200] hrf_res|author|s0|15         valid  92.77%    9.9s
+[0/1 617/1200] hrf_res|author|s0|16         valid  79.81%    9.9s
+[0/1 618/1200] hrf_res|author|s0|17         valid  60.09%    9.8s
+[0/1 619/1200] hrf_res|author|s0|18         valid  88.46%    9.9s
+[0/1 620/1200] hrf_res|author|s0|19         valid  77.14%    8.2s
+[0/1 621/1200] hrf_res|author|s0|20         valid  90.14%    9.9s
+[0/1 622/1200] hrf_res|author|s0|21         valid  79.44%   10.0s
+[0/1 623/1200] hrf_res|author|s0|22         valid  80.68%    9.9s
+[0/1 624/1200] hrf_res|author|s0|23         valid  88.09%    9.8s
+[0/1 625/1200] hrf_res|author|s0|24         valid  85.49%    9.6s
+[0/1 626/1200] hrf_res|author|s0|25         valid  86.18%    9.9s
+[0/1 627/1200] hrf_res|author|s0|26         valid  91.81%    9.9s
+[0/1 628/1200] hrf_res|author|s0|27         valid  85.70%    9.0s
+[0/1 629/1200] hrf_res|author|s0|28         valid  79.81%    9.4s
+[0/1 630/1200] hrf_res|author|s0|29         valid  80.86%    9.5s
+[0/1 631/1200] hrf_res|author|s0|30         valid  73.40%    9.6s
+[0/1 632/1200] hrf_res|author|s0|31         valid  91.81%    9.9s
+[0/1 633/1200] hrf_res|author|s0|32         valid  88.05%    9.5s
+[0/1 634/1200] hrf_res|author|s0|33         valid  79.82%    8.9s
+[0/1 635/1200] hrf_res|author|s0|34         valid  82.60%    8.9s
+[0/1 636/1200] hrf_res|author|s0|35         valid  87.18%    9.9s
+[0/1 637/1200] hrf_res|author|s0|36         valid  85.54%    8.2s
+[0/1 638/1200] hrf_res|author|s0|37         valid  84.32%    9.9s
+[0/1 639/1200] hrf_res|author|s0|38         valid  88.02%    8.6s
+[0/1 640/1200] hrf_res|author|s0|39         valid  87.84%    9.5s
+[0/1 641/1200] hrf_res|author|s0|40         valid  90.19%    9.9s
+[0/1 642/1200] hrf_res|author|s0|41         valid  88.46%    9.9s
+[0/1 643/1200] hrf_res|author|s0|42         valid  86.79%    8.6s
+[0/1 644/1200] hrf_res|author|s0|43         valid  90.25%    9.8s
+[0/1 645/1200] hrf_res|author|s0|44         valid  75.37%    9.1s
+[0/1 646/1200] hrf_res|author|s0|45         valid  91.81%    8.8s
+[0/1 647/1200] hrf_res|author|s0|46         valid  83.68%    8.9s
+[0/1 648/1200] hrf_res|author|s0|47         valid  69.28%    9.8s
+[0/1 649/1200] hrf_res|author|s0|48         valid  85.00%    9.5s
+[0/1 650/1200] hrf_res|author|s0|49         valid  85.18%    9.9s
+[0/1 651/1200] hrf_res|author|s0|50         valid  82.05%    9.4s
+[0/1 652/1200] hrf_res|author|s0|51         valid  89.93%    9.8s
+[0/1 653/1200] hrf_res|author|s0|52         valid  93.61%    9.8s
+[0/1 654/1200] hrf_res|author|s0|53         valid  90.56%    9.8s
+[0/1 655/1200] hrf_res|author|s0|54         valid  77.91%    9.6s
+[0/1 656/1200] hrf_res|author|s0|55         valid  87.77%    9.9s
+[0/1 657/1200] hrf_res|author|s0|56         valid  83.04%    9.8s
+[0/1 658/1200] hrf_res|author|s0|57         valid  82.02%    9.8s
+[0/1 659/1200] hrf_res|author|s0|58         valid  91.75%    9.3s
+[0/1 660/1200] hrf_res|author|s0|59         valid  84.98%    9.9s
+[0/1 661/1200] hrf_res|author|s0|60         valid  86.93%    9.8s
+[0/1 662/1200] hrf_res|author|s0|61         valid  90.21%    8.4s
+[0/1 663/1200] hrf_res|author|s0|62         valid  87.02%    9.9s
+[0/1 664/1200] hrf_res|author|s0|63         valid  70.67%    9.8s
+[0/1 665/1200] hrf_res|author|s0|64         valid  84.49%    9.8s
+[0/1 666/1200] hrf_res|author|s0|65         valid  88.86%    9.8s
+[0/1 667/1200] hrf_res|author|s0|66         valid  89.40%    9.6s
+[0/1 668/1200] hrf_res|author|s0|67         valid  89.39%    9.3s
+[0/1 669/1200] hrf_res|author|s0|68         valid  85.70%    9.8s
+[0/1 670/1200] hrf_res|author|s0|69         valid  75.32%    8.2s
+[0/1 671/1200] hrf_res|author|s0|70         valid  91.35%    9.8s
+[0/1 672/1200] hrf_res|author|s0|71         valid  87.02%    8.4s
+[0/1 673/1200] hrf_res|author|s0|72         valid  86.81%    9.8s
+[0/1 674/1200] hrf_res|author|s0|73         valid  84.14%    9.8s
+[0/1 675/1200] hrf_res|author|s0|74         valid  87.70%    9.0s
+[0/1 676/1200] hrf_res|author|s0|75         valid  81.84%    9.9s
+[0/1 677/1200] hrf_res|author|s0|76         valid  81.39%    9.7s
+[0/1 678/1200] hrf_res|author|s0|77         valid  86.91%    9.8s
+[0/1 679/1200] hrf_res|author|s0|78         valid  87.05%    9.8s
+[0/1 680/1200] hrf_res|author|s0|79         valid  89.61%    9.8s
+[0/1 681/1200] hrf_res|author|s0|80         valid  92.82%    9.8s
+[0/1 682/1200] hrf_res|author|s0|81         valid  89.84%    9.8s
+[0/1 683/1200] hrf_res|author|s0|82         valid  89.51%    9.8s
+[0/1 684/1200] hrf_res|author|s0|83         valid  86.96%    9.8s
+[0/1 685/1200] hrf_res|author|s0|84         valid  75.30%    9.9s
+[0/1 686/1200] hrf_res|author|s0|85         valid  82.44%    8.8s
+[0/1 687/1200] hrf_res|author|s0|86         valid  80.49%    9.9s
+[0/1 688/1200] hrf_res|author|s0|87         valid  89.51%    9.9s
+[0/1 689/1200] hrf_res|author|s0|88         valid  89.21%    9.8s
+[0/1 690/1200] hrf_res|author|s0|89         valid  82.63%    9.5s
+[0/1 691/1200] hrf_res|author|s0|90         valid  85.11%    9.8s
+[0/1 692/1200] hrf_res|author|s0|91         valid  68.65%    9.9s
+[0/1 693/1200] hrf_res|author|s0|92         valid  79.98%    8.5s
+[0/1 694/1200] hrf_res|author|s0|93         valid  55.39%    8.2s
+[0/1 695/1200] hrf_res|author|s0|94         valid  83.18%    9.8s
+[0/1 696/1200] hrf_res|author|s0|95         valid  88.79%    9.9s
+[0/1 697/1200] hrf_res|author|s0|96         valid  81.60%    9.3s
+[0/1 698/1200] hrf_res|author|s0|97         valid  87.74%    9.9s
+[0/1 699/1200] hrf_res|author|s0|98         valid  89.72%   10.0s
+[0/1 700/1200] hrf_res|author|s0|99         valid  87.89%    9.8s
+[0/1 701/1200] hrf_res|author|s1|0          valid  89.54%    9.8s
+[0/1 702/1200] hrf_res|author|s1|1          valid  93.37%    8.4s
+[0/1 703/1200] hrf_res|author|s1|2          valid  90.72%   10.0s
+[0/1 704/1200] hrf_res|author|s1|3          valid  85.23%    8.7s
+[0/1 705/1200] hrf_res|author|s1|4          valid  83.79%    9.1s
+[0/1 706/1200] hrf_res|author|s1|5          valid  91.54%    9.8s
+[0/1 707/1200] hrf_res|author|s1|6          valid  85.86%   10.0s
+[0/1 708/1200] hrf_res|author|s1|7          valid  92.81%   10.0s
+[0/1 709/1200] hrf_res|author|s1|8          valid  85.46%    9.9s
+[0/1 710/1200] hrf_res|author|s1|9          valid  82.05%    9.0s
+[0/1 711/1200] hrf_res|author|s1|10         valid  89.84%    9.9s
+[0/1 712/1200] hrf_res|author|s1|11         valid  79.28%    9.4s
+[0/1 713/1200] hrf_res|author|s1|12         valid  77.02%    9.9s
+[0/1 714/1200] hrf_res|author|s1|13         valid  86.39%    9.9s
+[0/1 715/1200] hrf_res|author|s1|14         valid  86.49%    8.5s
+[0/1 716/1200] hrf_res|author|s1|15         valid  92.70%    9.9s
+[0/1 717/1200] hrf_res|author|s1|16         valid  74.56%    8.6s
+[0/1 718/1200] hrf_res|author|s1|17         valid  76.86%    9.8s
+[0/1 719/1200] hrf_res|author|s1|18         valid  95.16%    9.9s
+[0/1 720/1200] hrf_res|author|s1|19         valid  75.09%    8.3s
+[0/1 721/1200] hrf_res|author|s1|20         valid  91.05%    9.8s
+[0/1 722/1200] hrf_res|author|s1|21         valid  82.98%    9.9s
+[0/1 723/1200] hrf_res|author|s1|22         valid  86.51%    9.9s
+[0/1 724/1200] hrf_res|author|s1|23         valid  92.81%    9.6s
+[0/1 725/1200] hrf_res|author|s1|24         valid  60.44%    9.9s
+[0/1 726/1200] hrf_res|author|s1|25         valid  65.82%    9.9s
+[0/1 727/1200] hrf_res|author|s1|26         valid  87.19%    9.8s
+[0/1 728/1200] hrf_res|author|s1|27         valid  75.11%    8.5s
+[0/1 729/1200] hrf_res|author|s1|28         valid  77.65%    8.1s
+[0/1 730/1200] hrf_res|author|s1|29         valid  87.68%    9.9s
+[0/1 731/1200] hrf_res|author|s1|30         valid  91.63%    9.8s
+[0/1 732/1200] hrf_res|author|s1|31         valid  76.47%    8.7s
+[0/1 733/1200] hrf_res|author|s1|32         valid  89.61%    9.8s
+[0/1 734/1200] hrf_res|author|s1|33         valid  85.65%    9.9s
+[0/1 735/1200] hrf_res|author|s1|34         valid  92.07%   10.0s
+[0/1 736/1200] hrf_res|author|s1|35         valid  83.44%   10.1s
+[0/1 737/1200] hrf_res|author|s1|36         valid  81.47%    8.8s
+[0/1 738/1200] hrf_res|author|s1|37         valid  59.88%    8.3s
+[0/1 739/1200] hrf_res|author|s1|38         valid  91.11%    9.9s
+[0/1 740/1200] hrf_res|author|s1|39         valid  58.05%    9.8s
+[0/1 741/1200] hrf_res|author|s1|40         valid  86.09%    9.9s
+[0/1 742/1200] hrf_res|author|s1|41         valid  77.91%    8.6s
+[0/1 743/1200] hrf_res|author|s1|42         valid  85.60%    9.8s
+[0/1 744/1200] hrf_res|author|s1|43         valid  89.84%    9.9s
+[0/1 745/1200] hrf_res|author|s1|44         valid  71.79%    9.8s
+[0/1 746/1200] hrf_res|author|s1|45         valid  89.07%    9.8s
+[0/1 747/1200] hrf_res|author|s1|46         valid  82.53%    9.4s
+[0/1 748/1200] hrf_res|author|s1|47         valid  79.44%   10.0s
+[0/1 749/1200] hrf_res|author|s1|48         valid  53.91%    9.9s
+[0/1 750/1200] hrf_res|author|s1|49         valid  92.88%    9.1s
+[0/1 751/1200] hrf_res|author|s1|50         valid  87.47%    9.9s
+[0/1 752/1200] hrf_res|author|s1|51         valid  93.42%    9.9s
+[0/1 753/1200] hrf_res|author|s1|52         valid  59.46%    8.1s
+[0/1 754/1200] hrf_res|author|s1|53         valid  75.77%    9.8s
+[0/1 755/1200] hrf_res|author|s1|54         valid  89.98%    8.9s
+[0/1 756/1200] hrf_res|author|s1|55         valid  81.49%    9.2s
+[0/1 757/1200] hrf_res|author|s1|56         valid  88.56%    9.8s
+[0/1 758/1200] hrf_res|author|s1|57         valid  86.28%    9.8s
+[0/1 759/1200] hrf_res|author|s1|58         valid  82.95%    8.9s
+[0/1 760/1200] hrf_res|author|s1|59         valid  74.65%    9.9s
+[0/1 761/1200] hrf_res|author|s1|60         valid  90.75%    8.3s
+[0/1 762/1200] hrf_res|author|s1|61         valid  86.56%    9.8s
+[0/1 763/1200] hrf_res|author|s1|62         valid  64.00%    9.2s
+[0/1 764/1200] hrf_res|author|s1|63         valid  85.37%    9.9s
+[0/1 765/1200] hrf_res|author|s1|64         valid  91.77%    9.9s
+[0/1 766/1200] hrf_res|author|s1|65         valid  88.02%    9.9s
+[0/1 767/1200] hrf_res|author|s1|66         valid  89.16%    9.9s
+[0/1 768/1200] hrf_res|author|s1|67         valid  91.28%    9.9s
+[0/1 769/1200] hrf_res|author|s1|68         valid  80.95%    9.5s
+[0/1 770/1200] hrf_res|author|s1|69         valid  72.65%    9.8s
+[0/1 771/1200] hrf_res|author|s1|70         valid  49.61%    9.3s
+[0/1 772/1200] hrf_res|author|s1|71         valid  77.86%    9.2s
+[0/1 773/1200] hrf_res|author|s1|72         valid  75.42%    8.6s
+[0/1 774/1200] hrf_res|author|s1|73         valid  82.98%    9.9s
+[0/1 775/1200] hrf_res|author|s1|74         valid  92.18%   13.1s
+[0/1 776/1200] hrf_res|author|s1|75         valid  87.61%    9.9s
+[0/1 777/1200] hrf_res|author|s1|76         valid  94.47%    9.9s
+[0/1 778/1200] hrf_res|author|s1|77         valid  86.16%    9.8s
+[0/1 779/1200] hrf_res|author|s1|78         valid  77.33%    9.2s
+[0/1 780/1200] hrf_res|author|s1|79         valid  76.61%    9.0s
+[0/1 781/1200] hrf_res|author|s1|80         valid  90.70%    9.9s
+[0/1 782/1200] hrf_res|author|s1|81         valid  87.65%    9.9s
+[0/1 783/1200] hrf_res|author|s1|82         valid  83.39%    9.8s
+[0/1 784/1200] hrf_res|author|s1|83         valid  90.54%    8.5s
+[0/1 785/1200] hrf_res|author|s1|84         valid  89.68%    9.9s
+[0/1 786/1200] hrf_res|author|s1|85         valid  91.47%    9.8s
+[0/1 787/1200] hrf_res|author|s1|86         valid  85.49%    9.8s
+[0/1 788/1200] hrf_res|author|s1|87         valid  78.04%    9.9s
+[0/1 789/1200] hrf_res|author|s1|88         valid  77.14%    9.7s
+[0/1 790/1200] hrf_res|author|s1|89         valid  90.77%    9.9s
+[0/1 791/1200] hrf_res|author|s1|90         valid  79.16%    9.6s
+[0/1 792/1200] hrf_res|author|s1|91         valid  73.72%    9.9s
+[0/1 793/1200] hrf_res|author|s1|92         valid  92.67%    9.9s
+[0/1 794/1200] hrf_res|author|s1|93         valid  87.23%    9.9s
+[0/1 795/1200] hrf_res|author|s1|94         valid  89.00%    9.9s
+[0/1 796/1200] hrf_res|author|s1|95         valid  88.30%    9.8s
+[0/1 797/1200] hrf_res|author|s1|96         valid  88.19%    8.8s
+[0/1 798/1200] hrf_res|author|s1|97         valid  90.86%    9.8s
+[0/1 799/1200] hrf_res|author|s1|98         valid  85.25%    9.9s
+[0/1 800/1200] hrf_res|author|s1|99         valid  89.33%    9.8s
+[0/1 801/1200] hrf_res|author|s2|0          valid  83.51%    9.1s
+[0/1 802/1200] hrf_res|author|s2|1          valid  88.75%    9.8s
+[0/1 803/1200] hrf_res|author|s2|2          valid  89.82%    9.0s
+[0/1 804/1200] hrf_res|author|s2|3          valid  88.68%    8.9s
+[0/1 805/1200] hrf_res|author|s2|4          valid  86.86%    9.8s
+[0/1 806/1200] hrf_res|author|s2|5          valid  89.40%    9.8s
+[0/1 807/1200] hrf_res|author|s2|6          valid  89.35%    9.8s
+[0/1 808/1200] hrf_res|author|s2|7          valid  89.04%    9.8s
+[0/1 809/1200] hrf_res|author|s2|8          valid  81.32%    9.8s
+[0/1 810/1200] hrf_res|author|s2|9          valid  67.84%    8.7s
+[0/1 811/1200] hrf_res|author|s2|10         valid  84.37%    9.9s
+[0/1 812/1200] hrf_res|author|s2|11         valid  85.53%    8.7s
+[0/1 813/1200] hrf_res|author|s2|12         valid  90.72%    9.8s
+[0/1 814/1200] hrf_res|author|s2|13         valid  86.47%    9.8s
+[0/1 815/1200] hrf_res|author|s2|14         valid  87.98%    9.8s
+[0/1 816/1200] hrf_res|author|s2|15         valid  59.21%    9.8s
+[0/1 817/1200] hrf_res|author|s2|16         valid  49.26%    9.8s
+[0/1 818/1200] hrf_res|author|s2|17         valid  87.93%    9.8s
+[0/1 819/1200] hrf_res|author|s2|18         valid  88.93%    9.8s
+[0/1 820/1200] hrf_res|author|s2|19         valid  87.84%    9.8s
+[0/1 821/1200] hrf_res|author|s2|20         valid  78.19%    8.9s
+[0/1 822/1200] hrf_res|author|s2|21         valid  60.42%    8.0s
+[0/1 823/1200] hrf_res|author|s2|22         valid  83.19%    9.0s
+[0/1 824/1200] hrf_res|author|s2|23         valid  92.26%    9.8s
+[0/1 825/1200] hrf_res|author|s2|24         valid  90.60%    8.4s
+[0/1 826/1200] hrf_res|author|s2|25         valid  74.16%    8.8s
+[0/1 827/1200] hrf_res|author|s2|26         valid  80.51%    9.8s
+[0/1 828/1200] hrf_res|author|s2|27         valid  77.61%    8.4s
+[0/1 829/1200] hrf_res|author|s2|28         valid  90.56%    8.3s
+[0/1 830/1200] hrf_res|author|s2|29         valid  84.23%    9.8s
+[0/1 831/1200] hrf_res|author|s2|30         valid  92.53%    9.8s
+[0/1 832/1200] hrf_res|author|s2|31         valid  84.91%    9.8s
+[0/1 833/1200] hrf_res|author|s2|32         valid  77.19%    9.8s
+[0/1 834/1200] hrf_res|author|s2|33         valid  72.72%    8.8s
+[0/1 835/1200] hrf_res|author|s2|34         valid  93.68%    9.8s
+[0/1 836/1200] hrf_res|author|s2|35         valid  81.26%    9.8s
+[0/1 837/1200] hrf_res|author|s2|36         valid  91.39%    9.8s
+[0/1 838/1200] hrf_res|author|s2|37         valid  88.00%    9.8s
+[0/1 839/1200] hrf_res|author|s2|38         valid  93.40%    9.8s
+[0/1 840/1200] hrf_res|author|s2|39         valid  80.14%    8.7s
+[0/1 841/1200] hrf_res|author|s2|40         valid  95.12%    9.8s
+[0/1 842/1200] hrf_res|author|s2|41         valid  93.98%    9.8s
+[0/1 843/1200] hrf_res|author|s2|42         valid  88.74%    9.5s
+[0/1 844/1200] hrf_res|author|s2|43         valid  84.96%    8.8s
+[0/1 845/1200] hrf_res|author|s2|44         valid  84.25%    9.9s
+[0/1 846/1200] hrf_res|author|s2|45         valid  80.14%    9.8s
+[0/1 847/1200] hrf_res|author|s2|46         valid  90.67%    9.8s
+[0/1 848/1200] hrf_res|author|s2|47         valid  93.77%    9.5s
+[0/1 849/1200] hrf_res|author|s2|48         valid  87.82%    9.8s
+[0/1 850/1200] hrf_res|author|s2|49         valid  84.05%    8.9s
+[0/1 851/1200] hrf_res|author|s2|50         valid  87.26%    9.1s
+[0/1 852/1200] hrf_res|author|s2|51         valid  90.67%   10.0s
+[0/1 853/1200] hrf_res|author|s2|52         valid  81.54%    9.2s
+[0/1 854/1200] hrf_res|author|s2|53         valid  83.09%    9.8s
+[0/1 855/1200] hrf_res|author|s2|54         valid  84.07%    9.0s
+[0/1 856/1200] hrf_res|author|s2|55         valid  78.54%    9.7s
+[0/1 857/1200] hrf_res|author|s2|56         valid  95.21%    9.8s
+[0/1 858/1200] hrf_res|author|s2|57         valid   0.00%    7.5s
+[0/1 859/1200] hrf_res|author|s2|58         valid  89.95%    9.8s
+[0/1 860/1200] hrf_res|author|s2|59         valid  84.91%    9.9s
+[0/1 861/1200] hrf_res|author|s2|60         valid  73.35%    9.9s
+[0/1 862/1200] hrf_res|author|s2|61         valid  88.77%    9.9s
+[0/1 863/1200] hrf_res|author|s2|62         valid  92.65%    9.9s
+[0/1 864/1200] hrf_res|author|s2|63         valid  85.93%    9.9s
+[0/1 865/1200] hrf_res|author|s2|64         valid  60.93%    9.6s
+[0/1 866/1200] hrf_res|author|s2|65         valid  90.86%    9.9s
+[0/1 867/1200] hrf_res|author|s2|66         valid  83.16%    8.8s
+[0/1 868/1200] hrf_res|author|s2|67         valid  85.61%    9.8s
+[0/1 869/1200] hrf_res|author|s2|68         valid   0.00%    7.5s
+[0/1 870/1200] hrf_res|author|s2|69         valid  88.11%    9.9s
+[0/1 871/1200] hrf_res|author|s2|70         valid  70.70%    9.8s
+[0/1 872/1200] hrf_res|author|s2|71         valid  87.95%    8.9s
+[0/1 873/1200] hrf_res|author|s2|72         valid  91.51%    9.9s
+[0/1 874/1200] hrf_res|author|s2|73         valid  91.67%   10.0s
+[0/1 875/1200] hrf_res|author|s2|74         valid  88.33%   10.4s
+[0/1 876/1200] hrf_res|author|s2|75         valid  90.49%   10.0s
+[0/1 877/1200] hrf_res|author|s2|76         valid  86.25%    9.9s
+[0/1 878/1200] hrf_res|author|s2|77         valid  89.86%    9.0s
+[0/1 879/1200] hrf_res|author|s2|78         valid  90.26%    9.9s
+[0/1 880/1200] hrf_res|author|s2|79         valid  86.77%    9.4s
+[0/1 881/1200] hrf_res|author|s2|80         valid  82.00%    9.2s
+[0/1 882/1200] hrf_res|author|s2|81         valid  93.14%    9.9s
+[0/1 883/1200] hrf_res|author|s2|82         valid  88.09%    9.9s
+[0/1 884/1200] hrf_res|author|s2|83         valid  84.81%    8.5s
+[0/1 885/1200] hrf_res|author|s2|84         valid  93.70%    9.9s
+[0/1 886/1200] hrf_res|author|s2|85         valid  84.51%    9.9s
+[0/1 887/1200] hrf_res|author|s2|86         valid   0.00%    7.4s
+[0/1 888/1200] hrf_res|author|s2|87         valid  86.02%    9.9s
+[0/1 889/1200] hrf_res|author|s2|88         valid  82.68%   10.0s
+[0/1 890/1200] hrf_res|author|s2|89         valid  92.96%    9.9s
+[0/1 891/1200] hrf_res|author|s2|90         valid  88.47%    9.9s
+[0/1 892/1200] hrf_res|author|s2|91         valid  88.16%    9.9s
+[0/1 893/1200] hrf_res|author|s2|92         valid  80.09%    8.7s
+[0/1 894/1200] hrf_res|author|s2|93         valid  83.95%    9.3s
+[0/1 895/1200] hrf_res|author|s2|94         valid  77.95%   10.0s
+[0/1 896/1200] hrf_res|author|s2|95         valid  82.82%   10.2s
+[0/1 897/1200] hrf_res|author|s2|96         valid  83.04%    9.5s
+[0/1 898/1200] hrf_res|author|s2|97         valid  28.61%    9.9s
+[0/1 899/1200] hrf_res|author|s2|98         valid  86.21%    9.9s
+[0/1 900/1200] hrf_res|author|s2|99         valid  36.58%    7.9s
+[0/1 901/1200] hrf_res|wide|s0|0            valid  75.05%    9.1s
+[0/1 902/1200] hrf_res|wide|s0|1            valid  69.67%    7.9s
+[0/1 903/1200] hrf_res|wide|s0|2            valid  71.98%    9.2s
+[0/1 904/1200] hrf_res|wide|s0|3            valid  63.00%    8.5s
+[0/1 905/1200] hrf_res|wide|s0|4            valid  83.56%    9.9s
+[0/1 906/1200] hrf_res|wide|s0|5            valid  86.37%    9.9s
+[0/1 907/1200] hrf_res|wide|s0|6            valid  68.32%    8.2s
+[0/1 908/1200] hrf_res|wide|s0|7            valid  82.95%    9.9s
+[0/1 909/1200] hrf_res|wide|s0|8            valid  87.96%    9.8s
+[0/1 910/1200] hrf_res|wide|s0|9            valid  86.72%    9.9s
+[0/1 911/1200] hrf_res|wide|s0|10           valid  66.28%    7.9s
+[0/1 912/1200] hrf_res|wide|s0|11           valid  75.25%    9.8s
+[0/1 913/1200] hrf_res|wide|s0|12           valid  87.67%    9.8s
+[0/1 914/1200] hrf_res|wide|s0|13           valid  56.32%    8.2s
+[0/1 915/1200] hrf_res|wide|s0|14           valid  47.51%    9.9s
+[0/1 916/1200] hrf_res|wide|s0|15           valid  63.49%    9.9s
+[0/1 917/1200] hrf_res|wide|s0|16           valid  69.44%    8.8s
+[0/1 918/1200] hrf_res|wide|s0|17           valid  35.95%    9.9s
+[0/1 919/1200] hrf_res|wide|s0|18           valid  43.60%    9.9s
+[0/1 920/1200] hrf_res|wide|s0|19           valid  88.67%    9.8s
+[0/1 921/1200] hrf_res|wide|s0|20           valid  76.79%    9.9s
+[0/1 922/1200] hrf_res|wide|s0|21           valid  78.21%    9.9s
+[0/1 923/1200] hrf_res|wide|s0|22           valid  80.33%    9.9s
+[0/1 924/1200] hrf_res|wide|s0|23           valid  14.04%    7.8s
+[0/1 925/1200] hrf_res|wide|s0|24           valid  64.33%    9.9s
+[0/1 926/1200] hrf_res|wide|s0|25           valid  73.54%    9.1s
+[0/1 927/1200] hrf_res|wide|s0|26           valid  64.81%    8.7s
+[0/1 928/1200] hrf_res|wide|s0|27           valid  66.35%    8.8s
+[0/1 929/1200] hrf_res|wide|s0|28           valid  77.74%    9.9s
+[0/1 930/1200] hrf_res|wide|s0|29           valid  90.51%    9.9s
+[0/1 931/1200] hrf_res|wide|s0|30           valid  78.30%    9.9s
+[0/1 932/1200] hrf_res|wide|s0|31           valid  88.02%    9.2s
+[0/1 933/1200] hrf_res|wide|s0|32           valid  88.26%    9.2s
+[0/1 934/1200] hrf_res|wide|s0|33           valid  17.96%    8.0s
+[0/1 935/1200] hrf_res|wide|s0|34           valid  90.28%    8.4s
+[0/1 936/1200] hrf_res|wide|s0|35           valid  53.11%    9.0s
+[0/1 937/1200] hrf_res|wide|s0|36           valid  67.25%    9.9s
+[0/1 938/1200] hrf_res|wide|s0|37           valid  74.72%    8.0s
+[0/1 939/1200] hrf_res|wide|s0|38           valid  77.07%    8.9s
+[0/1 940/1200] hrf_res|wide|s0|39           valid  59.54%    9.9s
+[0/1 941/1200] hrf_res|wide|s0|40           valid  69.42%    9.3s
+[0/1 942/1200] hrf_res|wide|s0|41           valid  41.72%    7.8s
+[0/1 943/1200] hrf_res|wide|s0|42           valid  24.12%   10.0s
+[0/1 944/1200] hrf_res|wide|s0|43           valid  82.28%    9.8s
+[0/1 945/1200] hrf_res|wide|s0|44           valid  79.63%   10.1s
+[0/1 946/1200] hrf_res|wide|s0|45           valid  88.49%   10.2s
+[0/1 947/1200] hrf_res|wide|s0|46           valid  60.70%   10.0s
+[0/1 948/1200] hrf_res|wide|s0|47           valid  48.04%    9.9s
+[0/1 949/1200] hrf_res|wide|s0|48           valid  92.91%    9.4s
+[0/1 950/1200] hrf_res|wide|s0|49           valid  79.00%    9.9s
+[0/1 951/1200] hrf_res|wide|s0|50           valid  82.47%   10.0s
+[0/1 952/1200] hrf_res|wide|s0|51           valid  85.44%    8.9s
+[0/1 953/1200] hrf_res|wide|s0|52           valid  75.96%    9.2s
+[0/1 954/1200] hrf_res|wide|s0|53           valid  69.61%    9.9s
+[0/1 955/1200] hrf_res|wide|s0|54           valid  80.18%    9.0s
+[0/1 956/1200] hrf_res|wide|s0|55           valid  86.49%    9.9s
+[0/1 957/1200] hrf_res|wide|s0|56           valid  70.77%    9.8s
+[0/1 958/1200] hrf_res|wide|s0|57           valid  73.95%   10.0s
+[0/1 959/1200] hrf_res|wide|s0|58           valid  78.54%    8.0s
+[0/1 960/1200] hrf_res|wide|s0|59           valid  81.53%    9.9s
+[0/1 961/1200] hrf_res|wide|s0|60           valid  83.16%    9.9s
+[0/1 962/1200] hrf_res|wide|s0|61           valid  68.77%    9.9s
+[0/1 963/1200] hrf_res|wide|s0|62           valid  83.02%    9.9s
+[0/1 964/1200] hrf_res|wide|s0|63           valid  63.65%    9.2s
+[0/1 965/1200] hrf_res|wide|s0|64           valid  33.26%    8.1s
+[0/1 966/1200] hrf_res|wide|s0|65           valid  89.89%    9.6s
+[0/1 967/1200] hrf_res|wide|s0|66           valid  82.58%    9.9s
+[0/1 968/1200] hrf_res|wide|s0|67           valid  36.44%    7.8s
+[0/1 969/1200] hrf_res|wide|s0|68           valid  68.70%    8.8s
+[0/1 970/1200] hrf_res|wide|s0|69           valid  88.21%    9.9s
+[0/1 971/1200] hrf_res|wide|s0|70           valid  79.56%    9.9s
+[0/1 972/1200] hrf_res|wide|s0|71           valid  77.51%    9.8s
+[0/1 973/1200] hrf_res|wide|s0|72           valid  84.86%   10.0s
+[0/1 974/1200] hrf_res|wide|s0|73           valid  78.35%    8.7s
+[0/1 975/1200] hrf_res|wide|s0|74           valid  79.98%    8.4s
+[0/1 976/1200] hrf_res|wide|s0|75           valid  66.40%    8.8s
+[0/1 977/1200] hrf_res|wide|s0|76           valid  46.88%    9.8s
+[0/1 978/1200] hrf_res|wide|s0|77           valid  37.56%    8.7s
+[0/1 979/1200] hrf_res|wide|s0|78           valid  63.56%    8.6s
+[0/1 980/1200] hrf_res|wide|s0|79           valid  70.56%    9.8s
+[0/1 981/1200] hrf_res|wide|s0|80           valid  43.54%    9.8s
+[0/1 982/1200] hrf_res|wide|s0|81           valid  44.98%    8.0s
+[0/1 983/1200] hrf_res|wide|s0|82           valid  38.74%    8.2s
+[0/1 984/1200] hrf_res|wide|s0|83           valid  86.84%    9.9s
+[0/1 985/1200] hrf_res|wide|s0|84           valid  83.58%    9.9s
+[0/1 986/1200] hrf_res|wide|s0|85           valid  91.25%    9.9s
+[0/1 987/1200] hrf_res|wide|s0|86           valid  83.88%    9.1s
+[0/1 988/1200] hrf_res|wide|s0|87           valid  77.14%    8.3s
+[0/1 989/1200] hrf_res|wide|s0|88           valid  59.81%    8.0s
+[0/1 990/1200] hrf_res|wide|s0|89           valid  80.53%    9.9s
+[0/1 991/1200] hrf_res|wide|s0|90           valid  88.23%    9.8s
+[0/1 992/1200] hrf_res|wide|s0|91           valid  63.33%    9.9s
+[0/1 993/1200] hrf_res|wide|s0|92           valid  85.96%    9.9s
+[0/1 994/1200] hrf_res|wide|s0|93           valid  76.53%    9.9s
+[0/1 995/1200] hrf_res|wide|s0|94           valid  18.11%    8.1s
+[0/1 996/1200] hrf_res|wide|s0|95           valid  60.79%    7.9s
+[0/1 997/1200] hrf_res|wide|s0|96           valid  85.60%    9.5s
+[0/1 998/1200] hrf_res|wide|s0|97           valid  85.30%    9.9s
+[0/1 999/1200] hrf_res|wide|s0|98           valid  67.26%    8.1s
+[0/1 1000/1200] hrf_res|wide|s0|99           valid  77.09%    9.4s
+[0/1 1001/1200] hrf_res|wide|s1|0            valid  80.65%    8.6s
+[0/1 1002/1200] hrf_res|wide|s1|1            valid  79.44%    9.9s
+[0/1 1003/1200] hrf_res|wide|s1|2            valid  31.30%    9.0s
+[0/1 1004/1200] hrf_res|wide|s1|3            valid  89.47%    9.9s
+[0/1 1005/1200] hrf_res|wide|s1|4            valid  74.75%    9.9s
+[0/1 1006/1200] hrf_res|wide|s1|5            valid  81.39%    9.8s
+[0/1 1007/1200] hrf_res|wide|s1|6            valid  77.54%    9.6s
+[0/1 1008/1200] hrf_res|wide|s1|7            valid  42.32%    9.8s
+[0/1 1009/1200] hrf_res|wide|s1|8            valid  75.72%    9.9s
+[0/1 1010/1200] hrf_res|wide|s1|9            valid  75.11%    8.4s
+[0/1 1011/1200] hrf_res|wide|s1|10           valid  92.11%    9.9s
+[0/1 1012/1200] hrf_res|wide|s1|11           valid  68.63%    8.0s
+[0/1 1013/1200] hrf_res|wide|s1|12           valid  84.05%    8.4s
+[0/1 1014/1200] hrf_res|wide|s1|13           valid  76.61%    9.9s
+[0/1 1015/1200] hrf_res|wide|s1|14           valid  73.54%    8.8s
+[0/1 1016/1200] hrf_res|wide|s1|15           valid  86.75%   10.0s
+[0/1 1017/1200] hrf_res|wide|s1|16           valid  35.25%    7.8s
+[0/1 1018/1200] hrf_res|wide|s1|17           valid  85.14%    9.8s
+[0/1 1019/1200] hrf_res|wide|s1|18           valid  22.61%    9.8s
+[0/1 1020/1200] hrf_res|wide|s1|19           valid  84.89%    8.1s
+[0/1 1021/1200] hrf_res|wide|s1|20           valid  90.60%    9.3s
+[0/1 1022/1200] hrf_res|wide|s1|21           valid  93.70%    8.6s
+[0/1 1023/1200] hrf_res|wide|s1|22           valid  78.98%    9.9s
+[0/1 1024/1200] hrf_res|wide|s1|23           valid  89.11%    9.9s
+[0/1 1025/1200] hrf_res|wide|s1|24           valid  86.05%    9.9s
+[0/1 1026/1200] hrf_res|wide|s1|25           valid  82.46%    9.9s
+[0/1 1027/1200] hrf_res|wide|s1|26           valid  82.14%    9.9s
+[0/1 1028/1200] hrf_res|wide|s1|27           valid  77.63%    9.8s
+[0/1 1029/1200] hrf_res|wide|s1|28           valid  31.53%    7.8s
+[0/1 1030/1200] hrf_res|wide|s1|29           valid  72.88%    9.5s
+[0/1 1031/1200] hrf_res|wide|s1|30           valid  47.79%    8.7s
+[0/1 1032/1200] hrf_res|wide|s1|31           valid  92.84%    9.9s
+[0/1 1033/1200] hrf_res|wide|s1|32           valid  52.84%    8.2s
+[0/1 1034/1200] hrf_res|wide|s1|33           valid  74.32%    9.4s
+[0/1 1035/1200] hrf_res|wide|s1|34           valid  25.61%    8.9s
+[0/1 1036/1200] hrf_res|wide|s1|35           valid  73.81%    8.8s
+[0/1 1037/1200] hrf_res|wide|s1|36           valid  77.25%    8.2s
+[0/1 1038/1200] hrf_res|wide|s1|37           valid  77.12%    9.9s
+[0/1 1039/1200] hrf_res|wide|s1|38           valid  80.37%    9.8s
+[0/1 1040/1200] hrf_res|wide|s1|39           valid  81.95%    9.2s
+[0/1 1041/1200] hrf_res|wide|s1|40           valid  88.75%    9.9s
+[0/1 1042/1200] hrf_res|wide|s1|41           valid  89.54%    9.1s
+[0/1 1043/1200] hrf_res|wide|s1|42           valid  31.37%   10.0s
+[0/1 1044/1200] hrf_res|wide|s1|43           valid  78.70%   10.1s
+[0/1 1045/1200] hrf_res|wide|s1|44           valid  17.79%    9.9s
+[0/1 1046/1200] hrf_res|wide|s1|45           valid  80.16%   10.0s
+[0/1 1047/1200] hrf_res|wide|s1|46           valid  22.70%    8.4s
+[0/1 1048/1200] hrf_res|wide|s1|47           valid  70.42%    9.9s
+[0/1 1049/1200] hrf_res|wide|s1|48           valid  86.93%    9.9s
+[0/1 1050/1200] hrf_res|wide|s1|49           valid  74.35%    8.9s
+[0/1 1051/1200] hrf_res|wide|s1|50           valid  81.39%    9.2s
+[0/1 1052/1200] hrf_res|wide|s1|51           valid  79.88%    9.1s
+[0/1 1053/1200] hrf_res|wide|s1|52           valid  73.70%    9.5s
+[0/1 1054/1200] hrf_res|wide|s1|53           valid  76.51%    8.9s
+[0/1 1055/1200] hrf_res|wide|s1|54           valid  63.33%    8.1s
+[0/1 1056/1200] hrf_res|wide|s1|55           valid  86.26%    9.8s
+[0/1 1057/1200] hrf_res|wide|s1|56           valid  85.26%    9.9s
+[0/1 1058/1200] hrf_res|wide|s1|57           valid  70.35%    8.3s
+[0/1 1059/1200] hrf_res|wide|s1|58           valid  88.33%    9.4s
+[0/1 1060/1200] hrf_res|wide|s1|59           valid  64.47%    8.8s
+[0/1 1061/1200] hrf_res|wide|s1|60           valid  84.14%    9.9s
+[0/1 1062/1200] hrf_res|wide|s1|61           valid  68.72%    9.9s
+[0/1 1063/1200] hrf_res|wide|s1|62           valid  57.42%    9.5s
+[0/1 1064/1200] hrf_res|wide|s1|63           valid  85.63%    9.9s
+[0/1 1065/1200] hrf_res|wide|s1|64           valid  87.81%    9.9s
+[0/1 1066/1200] hrf_res|wide|s1|65           valid  83.18%    9.9s
+[0/1 1067/1200] hrf_res|wide|s1|66           valid  63.00%    8.3s
+[0/1 1068/1200] hrf_res|wide|s1|67           valid  83.88%    8.2s
+[0/1 1069/1200] hrf_res|wide|s1|68           valid  63.91%    9.4s
+[0/1 1070/1200] hrf_res|wide|s1|69           valid  84.95%   10.0s
+[0/1 1071/1200] hrf_res|wide|s1|70           valid  68.72%    8.7s
+[0/1 1072/1200] hrf_res|wide|s1|71           valid  63.09%    8.7s
+[0/1 1073/1200] hrf_res|wide|s1|72           valid  58.98%    8.9s
+[0/1 1074/1200] hrf_res|wide|s1|73           valid  61.93%    8.0s
+[0/1 1075/1200] hrf_res|wide|s1|74           valid  41.67%   10.0s
+[0/1 1076/1200] hrf_res|wide|s1|75           valid  73.51%   10.0s
+[0/1 1077/1200] hrf_res|wide|s1|76           valid  68.54%    9.6s
+[0/1 1078/1200] hrf_res|wide|s1|77           valid  81.96%   10.0s
+[0/1 1079/1200] hrf_res|wide|s1|78           valid  50.75%    8.9s
+[0/1 1080/1200] hrf_res|wide|s1|79           valid  89.46%   10.0s
+[0/1 1081/1200] hrf_res|wide|s1|80           valid  80.56%   10.1s
+[0/1 1082/1200] hrf_res|wide|s1|81           valid  71.98%   10.0s
+[0/1 1083/1200] hrf_res|wide|s1|82           valid  70.12%   10.0s
+[0/1 1084/1200] hrf_res|wide|s1|83           valid  85.56%   10.0s
+[0/1 1085/1200] hrf_res|wide|s1|84           valid  73.07%    9.2s
+[0/1 1086/1200] hrf_res|wide|s1|85           valid  57.82%    7.9s
+[0/1 1087/1200] hrf_res|wide|s1|86           valid  73.63%   10.0s
+[0/1 1088/1200] hrf_res|wide|s1|87           valid  81.25%    8.7s
+[0/1 1089/1200] hrf_res|wide|s1|88           valid  87.54%   10.0s
+[0/1 1090/1200] hrf_res|wide|s1|89           valid  80.51%    9.1s
+[0/1 1091/1200] hrf_res|wide|s1|90           valid  58.35%    9.4s
+[0/1 1092/1200] hrf_res|wide|s1|91           valid  71.40%   10.0s
+[0/1 1093/1200] hrf_res|wide|s1|92           valid  88.49%    9.6s
+[0/1 1094/1200] hrf_res|wide|s1|93           valid  58.88%    8.4s
+[0/1 1095/1200] hrf_res|wide|s1|94           valid  79.28%   10.0s
+[0/1 1096/1200] hrf_res|wide|s1|95           valid  64.77%    8.5s
+[0/1 1097/1200] hrf_res|wide|s1|96           valid  71.77%    9.2s
+[0/1 1098/1200] hrf_res|wide|s1|97           valid  86.23%   10.1s
+[0/1 1099/1200] hrf_res|wide|s1|98           valid  72.67%    8.6s
+[0/1 1100/1200] hrf_res|wide|s1|99           valid  77.04%    9.9s
+[0/1 1101/1200] hrf_res|wide|s2|0            valid  54.11%    7.9s
+[0/1 1102/1200] hrf_res|wide|s2|1            valid  90.40%    9.9s
+[0/1 1103/1200] hrf_res|wide|s2|2            valid  78.23%   10.0s
+[0/1 1104/1200] hrf_res|wide|s2|3            valid  86.02%    9.9s
+[0/1 1105/1200] hrf_res|wide|s2|4            valid  66.51%    9.9s
+[0/1 1106/1200] hrf_res|wide|s2|5            valid  82.11%    8.5s
+[0/1 1107/1200] hrf_res|wide|s2|6            valid  77.68%    9.9s
+[0/1 1108/1200] hrf_res|wide|s2|7            valid  69.63%    9.9s
+[0/1 1109/1200] hrf_res|wide|s2|8            valid  79.11%    9.9s
+[0/1 1110/1200] hrf_res|wide|s2|9            valid  87.23%    8.5s
+[0/1 1111/1200] hrf_res|wide|s2|10           valid  48.47%    7.9s
+[0/1 1112/1200] hrf_res|wide|s2|11           valid  79.63%   10.0s
+[0/1 1113/1200] hrf_res|wide|s2|12           valid  53.74%   10.0s
+[0/1 1114/1200] hrf_res|wide|s2|13           valid  85.19%   10.0s
+[0/1 1115/1200] hrf_res|wide|s2|14           valid  72.39%    9.9s
+[0/1 1116/1200] hrf_res|wide|s2|15           valid  78.86%   10.0s
+[0/1 1117/1200] hrf_res|wide|s2|16           valid  63.30%   10.1s
+[0/1 1118/1200] hrf_res|wide|s2|17           valid  76.51%    9.9s
+[0/1 1119/1200] hrf_res|wide|s2|18           valid  44.49%   10.0s
+[0/1 1120/1200] hrf_res|wide|s2|19           valid  87.19%    9.9s
+[0/1 1121/1200] hrf_res|wide|s2|20           valid  78.47%   10.0s
+[0/1 1122/1200] hrf_res|wide|s2|21           valid  71.18%    8.1s
+[0/1 1123/1200] hrf_res|wide|s2|22           valid  83.84%    9.9s
+[0/1 1124/1200] hrf_res|wide|s2|23           valid  82.77%    9.9s
+[0/1 1125/1200] hrf_res|wide|s2|24           valid  40.18%    8.3s
+[0/1 1126/1200] hrf_res|wide|s2|25           valid  68.16%    9.9s
+[0/1 1127/1200] hrf_res|wide|s2|26           valid  83.37%    9.9s
+[0/1 1128/1200] hrf_res|wide|s2|27           valid  71.81%    7.9s
+[0/1 1129/1200] hrf_res|wide|s2|28           valid  91.67%    9.9s
+[0/1 1130/1200] hrf_res|wide|s2|29           valid  76.75%    9.9s
+[0/1 1131/1200] hrf_res|wide|s2|30           valid  35.82%    8.2s
+[0/1 1132/1200] hrf_res|wide|s2|31           valid  55.04%    9.9s
+[0/1 1133/1200] hrf_res|wide|s2|32           valid  86.96%    9.9s
+[0/1 1134/1200] hrf_res|wide|s2|33           valid  88.07%   10.0s
+[0/1 1135/1200] hrf_res|wide|s2|34           valid  79.61%    9.8s
+[0/1 1136/1200] hrf_res|wide|s2|35           valid  61.60%    9.9s
+[0/1 1137/1200] hrf_res|wide|s2|36           valid  78.26%    9.9s
+[0/1 1138/1200] hrf_res|wide|s2|37           valid  43.18%    8.8s
+[0/1 1139/1200] hrf_res|wide|s2|38           valid  89.26%   10.0s
+[0/1 1140/1200] hrf_res|wide|s2|39           valid  85.67%    9.9s
+[0/1 1141/1200] hrf_res|wide|s2|40           valid  64.18%    8.2s
+[0/1 1142/1200] hrf_res|wide|s2|41           valid  78.91%    9.9s
+[0/1 1143/1200] hrf_res|wide|s2|42           valid  78.67%    9.9s
+[0/1 1144/1200] hrf_res|wide|s2|43           valid  84.32%    9.9s
+[0/1 1145/1200] hrf_res|wide|s2|44           valid  55.05%    8.3s
+[0/1 1146/1200] hrf_res|wide|s2|45           valid  51.75%    8.1s
+[0/1 1147/1200] hrf_res|wide|s2|46           valid  87.53%    9.9s
+[0/1 1148/1200] hrf_res|wide|s2|47           valid  57.93%    7.9s
+[0/1 1149/1200] hrf_res|wide|s2|48           valid  54.54%    7.9s
+[0/1 1150/1200] hrf_res|wide|s2|49           valid  42.16%    7.8s
+[0/1 1151/1200] hrf_res|wide|s2|50           valid  68.61%   10.0s
+[0/1 1152/1200] hrf_res|wide|s2|51           valid  90.19%   10.0s
+[0/1 1153/1200] hrf_res|wide|s2|52           valid  86.37%   10.0s
+[0/1 1154/1200] hrf_res|wide|s2|53           valid  76.18%    9.6s
+[0/1 1155/1200] hrf_res|wide|s2|54           valid  73.46%    9.4s
+[0/1 1156/1200] hrf_res|wide|s2|55           valid  62.53%    9.1s
+[0/1 1157/1200] hrf_res|wide|s2|56           valid  24.26%   10.0s
+[0/1 1158/1200] hrf_res|wide|s2|57           valid  69.18%    8.5s
+[0/1 1159/1200] hrf_res|wide|s2|58           valid  70.91%   10.0s
+[0/1 1160/1200] hrf_res|wide|s2|59           valid  65.21%    8.1s
+[0/1 1161/1200] hrf_res|wide|s2|60           valid  90.49%   10.1s
+[0/1 1162/1200] hrf_res|wide|s2|61           valid  90.12%   10.0s
+[0/1 1163/1200] hrf_res|wide|s2|62           valid  79.07%   10.1s
+[0/1 1164/1200] hrf_res|wide|s2|63           valid  79.81%   10.7s
+[0/1 1165/1200] hrf_res|wide|s2|64           valid  39.42%    8.1s
+[0/1 1166/1200] hrf_res|wide|s2|65           valid  18.56%    8.8s
+[0/1 1167/1200] hrf_res|wide|s2|66           valid  80.98%   10.8s
+[0/1 1168/1200] hrf_res|wide|s2|67           valid  73.95%   10.5s
+[0/1 1169/1200] hrf_res|wide|s2|68           valid  68.21%   10.3s
+[0/1 1170/1200] hrf_res|wide|s2|69           valid  87.88%   10.8s
+[0/1 1171/1200] hrf_res|wide|s2|70           valid  44.35%    9.8s
+[0/1 1172/1200] hrf_res|wide|s2|71           valid  86.63%   11.2s
+[0/1 1173/1200] hrf_res|wide|s2|72           valid  52.26%   11.1s
+[0/1 1174/1200] hrf_res|wide|s2|73           valid  28.32%    9.2s
+[0/1 1175/1200] hrf_res|wide|s2|74           valid  80.82%   10.6s
+[0/1 1176/1200] hrf_res|wide|s2|75           valid  49.19%    8.6s
+[0/1 1177/1200] hrf_res|wide|s2|76           valid  78.39%   10.0s
+[0/1 1178/1200] hrf_res|wide|s2|77           valid  36.30%    8.4s
+[0/1 1179/1200] hrf_res|wide|s2|78           valid  80.32%    9.5s
+[0/1 1180/1200] hrf_res|wide|s2|79           valid  47.68%   10.9s
+[0/1 1181/1200] hrf_res|wide|s2|80           valid  78.12%   11.5s
+[0/1 1182/1200] hrf_res|wide|s2|81           valid  38.63%    8.8s
+[0/1 1183/1200] hrf_res|wide|s2|82           valid  48.95%   10.3s
+[0/1 1184/1200] hrf_res|wide|s2|83           valid  69.18%    8.9s
+[0/1 1185/1200] hrf_res|wide|s2|84           valid  40.91%    8.3s
+[0/1 1186/1200] hrf_res|wide|s2|85           valid  73.33%   10.4s
+[0/1 1187/1200] hrf_res|wide|s2|86           valid  81.21%   11.3s
+[0/1 1188/1200] hrf_res|wide|s2|87           valid  86.18%   10.8s
+[0/1 1189/1200] hrf_res|wide|s2|88           valid  20.32%    8.9s
+[0/1 1190/1200] hrf_res|wide|s2|89           valid  87.88%   10.8s
+[0/1 1191/1200] hrf_res|wide|s2|90           valid  85.46%   11.4s
+[0/1 1192/1200] hrf_res|wide|s2|91           valid  84.21%   11.0s
+[0/1 1193/1200] hrf_res|wide|s2|92           valid  63.46%    8.6s
+[0/1 1194/1200] hrf_res|wide|s2|93           valid  86.19%   10.6s
+[0/1 1195/1200] hrf_res|wide|s2|94           valid  81.44%    9.4s
+[0/1 1196/1200] hrf_res|wide|s2|95           valid  91.67%    9.3s
+[0/1 1197/1200] hrf_res|wide|s2|96           valid  80.11%   10.8s
+[0/1 1198/1200] hrf_res|wide|s2|97           valid  80.37%   10.2s
+[0/1 1199/1200] hrf_res|wide|s2|98           valid  70.88%   10.5s
+[0/1 1200/1200] hrf_res|wide|s2|99           valid  76.88%   10.6s
+DONE shard
+stage 1: 1200 trials
+
+=== rerank ===
+rerank lif_res|wide|s1|46           gpu-readout valid  86.19%  sklearn valid  86.75%
+rerank lif_res|wide|s1|75           gpu-readout valid  85.05%  sklearn valid  85.84%
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+rerank lif_res|wide|s2|17           gpu-readout valid  84.82%  sklearn valid  85.91%
+rerank lif_res|wide|s0|87           gpu-readout valid  84.40%  sklearn valid  85.37%
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+rerank lif_res|wide|s2|57           gpu-readout valid  83.35%  sklearn valid  84.46%
+rerank lif_res|wide|s2|58           gpu-readout valid  83.33%  sklearn valid  83.84%
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+rerank lif_res|wide|s0|44           gpu-readout valid  83.30%  sklearn valid  85.49%
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+rerank lif_res|wide|s2|85           gpu-readout valid  83.09%  sklearn valid  84.53%
+rerank lif_res|wide|s2|61           gpu-readout valid  83.02%  sklearn valid  83.04%
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+rerank lif_res|wide|s2|4            gpu-readout valid  82.95%  sklearn valid  84.47%
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+rerank lif_res|wide|s0|16           gpu-readout valid  82.46%  sklearn valid  84.70%
+rerank lif_res|wide|s1|96           gpu-readout valid  82.14%  sklearn valid  82.18%
+rerank hrf_res|author|s2|56         gpu-readout valid  95.21%  sklearn valid  95.21%
+rerank hrf_res|author|s1|18         gpu-readout valid  95.16%  sklearn valid  95.14%
+rerank hrf_res|author|s2|40         gpu-readout valid  95.12%  sklearn valid  95.11%
+rerank hrf_res|author|s0|6          gpu-readout valid  94.51%  sklearn valid  94.53%
+rerank hrf_res|author|s1|76         gpu-readout valid  94.47%  sklearn valid  94.35%
+rerank hrf_res|author|s2|41         gpu-readout valid  93.98%  sklearn valid  94.11%
+rerank hrf_res|author|s2|47         gpu-readout valid  93.77%  sklearn valid  93.79%
+rerank hrf_res|author|s2|84         gpu-readout valid  93.70%  sklearn valid  93.68%
+rerank hrf_res|wide|s1|21           gpu-readout valid  93.70%  sklearn valid  93.77%
+rerank hrf_res|author|s2|34         gpu-readout valid  93.68%  sklearn valid  93.63%
+rerank hrf_res|author|s0|52         gpu-readout valid  93.61%  sklearn valid  93.72%
+rerank hrf_res|author|s1|51         gpu-readout valid  93.42%  sklearn valid  93.37%
+
+=== final ===
+lif_res rank 1 (lif_res|wide|s1|46)      test 86.08 +/- 0.54  (10 seeds)
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/opt/hrf/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+lif_res rank 2 (lif_res|wide|s2|17)      test 85.92 +/- 0.38  (10 seeds)
+lif_res rank 3 (lif_res|wide|s1|75)      test 86.30 +/- 0.33  (10 seeds)
+hrf_res rank 1 (hrf_res|author|s2|56)    test 94.88 +/- 0.18  (10 seeds)
+hrf_res rank 2 (hrf_res|author|s1|18)    test 95.05 +/- 0.15  (10 seeds)
+hrf_res rank 3 (hrf_res|author|s2|40)    test 95.30 +/- 0.10  (10 seeds)
+
+=== summary ===
+SUMMARY
+anchor hrf_res: 93.52 +/- 0.19 (paper 93.64)
+anchor lif_res: 66.38 +/- 1.85 (paper 67.0)
+hrf_res|rank1    hrf_res|author|s2|56         space author sklearn valid 95.21  test 94.88 +/- 0.18 (n=10)
+hrf_res|rank2    hrf_res|author|s1|18         space author sklearn valid 95.14  test 95.05 +/- 0.15 (n=10)
+hrf_res|rank3    hrf_res|author|s2|40         space author sklearn valid 95.11  test 95.30 +/- 0.10 (n=10)
+lif_res|rank1    lif_res|wide|s1|46           space wide   sklearn valid 86.75  test 86.08 +/- 0.54 (n=10)
+lif_res|rank2    lif_res|wide|s2|17           space wide   sklearn valid 85.91  test 85.92 +/- 0.38 (n=10)
+lif_res|rank3    lif_res|wide|s1|75           space wide   sklearn valid 85.84  test 86.30 +/- 0.33 (n=10)
+stage1 hrf_res  author seed 0: 100 configs, best screening valid 94.51% (hrf_res|author|s0|6), non-finite 0
+stage1 hrf_res  author seed 1: 100 configs, best screening valid 95.16% (hrf_res|author|s1|18), non-finite 0
+stage1 hrf_res  author seed 2: 100 configs, best screening valid 95.21% (hrf_res|author|s2|56), non-finite 3
+stage1 hrf_res  wide   seed 0: 100 configs, best screening valid 92.91% (hrf_res|wide|s0|48), non-finite 0
+stage1 hrf_res  wide   seed 1: 100 configs, best screening valid 93.70% (hrf_res|wide|s1|21), non-finite 0
+stage1 hrf_res  wide   seed 2: 100 configs, best screening valid 91.67% (hrf_res|wide|s2|28), non-finite 0
+stage1 lif_res  author seed 0: 100 configs, best screening valid 81.60% (lif_res|author|s0|51), non-finite 12
+stage1 lif_res  author seed 1: 100 configs, best screening valid 82.05% (lif_res|author|s1|97), non-finite 14
+stage1 lif_res  author seed 2: 100 configs, best screening valid 79.70% (lif_res|author|s2|12), non-finite 18
+stage1 lif_res  wide   seed 0: 100 configs, best screening valid 84.40% (lif_res|wide|s0|87), non-finite 0
+stage1 lif_res  wide   seed 1: 100 configs, best screening valid 86.19% (lif_res|wide|s1|46), non-finite 0
+stage1 lif_res  wide   seed 2: 100 configs, best screening valid 84.82% (lif_res|wide|s2|17), non-finite 0
+RULE: H = max(93.64, 94.88) = 94.88; L = 86.08; H - L = 8.80 (paired 95% CI [8.38, 9.23]); HRF-Res < 90 (selected or released): False; anchors reproduce paper: True
+VERDICT: FALSIFIED (strength: strong)
+DONE all

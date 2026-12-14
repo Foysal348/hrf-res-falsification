@@ -1,0 +1,15 @@
+ENV {"torch": "2.7.1+cu128", "cuda": "12.8", "device": "cuda", "gpu": "NVIDIA H100 80GB HBM3", "tf32": false, "cpus": 8}
+
+=== readout_check ===
+  0%|          | 0.00/9.91M [00:00<?, ?B/s]  1%|          | 98.3k/9.91M [00:00<00:11, 841kB/s]  4%|▍         | 426k/9.91M [00:00<00:04, 1.98MB/s] 17%|█▋        | 1.67M/9.91M [00:00<00:01, 5.83MB/s] 47%|████▋     | 4.69M/9.91M [00:00<00:00, 13.6MB/s] 83%|████████▎ | 8.22M/9.91M [00:00<00:00, 19.4MB/s]100%|██████████| 9.91M/9.91M [00:00<00:00, 16.4MB/s]
+  0%|          | 0.00/28.9k [00:00<?, ?B/s]100%|██████████| 28.9k/28.9k [00:00<00:00, 513kB/s]
+  0%|          | 0.00/1.65M [00:00<?, ?B/s]  4%|▍         | 65.5k/1.65M [00:00<00:02, 591kB/s] 16%|█▌        | 262k/1.65M [00:00<00:01, 1.27MB/s] 72%|███████▏  | 1.18M/1.65M [00:00<00:00, 4.41MB/s]100%|██████████| 1.65M/1.65M [00:00<00:00, 4.83MB/s]
+  0%|          | 0.00/4.54k [00:00<?, ?B/s]100%|██████████| 4.54k/4.54k [00:00<00:00, 15.0MB/s]
+readout check hrf_res: valid gpu 93.51% vs sklearn 93.53%
+readout check lif_res: valid gpu 68.61% vs sklearn 68.58%
+
+=== anchors ===
+/opt/hrf/lib/python3.12/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 6 leaked semlock objects to clean up at shutdown: {'/loky-1360-nqoib9an': 1, '/loky-1360-wwe6pkuu': 1, '/loky-1360-e772zww2': 1, '/loky-1360-8w3fql_s': 1, '/loky-1360-ay1sq06k': 1, '/loky-1360-l_ym7_ov': 1}
+  warnings.warn(
+/opt/hrf/lib/python3.12/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 4 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_1360_c1af8e054ceb44d0b512a28441a81955_002935f182ab49fd8ee1dfed62d4ccd6': 1, '/dev/shm/joblib_memmapping_folder_1360_453494edfd2d40b99f3562251e17a749_56bf572b202947da9b425cbbeeb0577c': 1, '/dev/shm/joblib_memmapping_folder_1502_d43dfe55886741fd96c9a6e17664bb31_b92db324c1c9412fb04a243d8074e718': 1, '/dev/shm/joblib_memmapping_folder_1502_c1af8e054ceb44d0b512a28441a81955_fe523ba41ce74c51be9d9512352a9634': 1}
+  warnings.warn(

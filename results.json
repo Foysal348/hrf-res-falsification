@@ -1,0 +1,11 @@
+{
+  "claim_id": "2610.37906/table-1",
+  "reported": 26.64,
+  "measured": 8.80,
+  "metric": "sMNIST test-accuracy gap (points) HRF-Res minus LIF-Res, N=800, final-state logistic readout; H = max(93.64, my selected HRF-Res 94.88), L = my selected LIF-Res 86.08 (10 reservoir seeds each); paired 95% CI [8.38, 9.23]",
+  "tolerance": "falsified if the gap is < 10 points or HRF-Res < 90% (claim card); strong if the CI upper end is < 10 (my pre-registered rule)",
+  "verdict": "falsified",
+  "entrypoint": "falsify/hrf_bench.py",
+  "raw_results": "results/run1/",
+  "hardware": "Lor GPU VM, 1x NVIDIA H100 80GB HBM3, 8 vCPU visible"
+}

@@ -1,0 +1,18 @@
+Harness fix (pool(), the executor for the authors' sklearn readout fits). Final version; an intermediate attempt is noted below.
+
+Symptom: the smoke run hung in "=== anchors ===" (the first stage that uses pool()). GPU 0%, all processes idle
+for >30 min. readout_check, which calls the same authors' fit_readout directly in the main process, completed
+(hrf_res 93.53%, lif_res 68.58% sklearn valid), so fit_readout itself works on this VM.
+
+Attempt 1 (not kept): ProcessPoolExecutor with mp_context=spawn instead of the default fork. It still hung: the
+spawned pool worker called fit_readout -> LogisticRegression(n_jobs=-1) -> joblib/loky started a child process,
+which used ~67 s CPU, then sat idle and never returned its result; the pool worker waited forever. py-spy could
+not attach (ptrace not permitted). The VM kernel is gVisor-like (dmesg), where nested loky process pools appear to
+deadlock (inferred, not proven by a stack trace).
+
+Final change: pool() returns concurrent.futures.ThreadPoolExecutor(n) instead of ProcessPoolExecutor(n).
+The same _sk_job runs the same authors' fit_readout with the same arguments (C, solver lbfgs, max_iter 2000), the
+same number n of parallel fits, now as threads of the main process (where fit_readout is known to work here).
+Effect on results: none intended. No search space, range, budget (n_per_space/n_rerank/n_final/n_seeds), seed,
+validation split, selection rule, readout objective, or summary rule/threshold is touched. Note: threadpool_limits(4)
+is process-wide in threads, so BLAS thread counts may differ from the process version; this affects speed only.

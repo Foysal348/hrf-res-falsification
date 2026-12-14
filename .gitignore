@@ -1,4 +1,5 @@
-results/
-smoke/
+/results/*
+!/results/run1/
+/smoke/
 data/
 __pycache__/

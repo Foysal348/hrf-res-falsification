@@ -1,0 +1,1 @@
+SMOKE_OK stage1_lines/median_sec/projected_h: 32 9.20 4.57

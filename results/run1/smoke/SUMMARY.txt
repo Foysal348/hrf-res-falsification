@@ -1,0 +1,19 @@
+SUMMARY
+anchor hrf_res: 93.53 +/- 0.00 (paper 93.64)
+anchor lif_res: 68.23 +/- 0.00 (paper 67.0)
+hrf_res|rank1    hrf_res|author|s1|1          space author sklearn valid 93.37  test 93.82 +/- 0.04 (n=2)
+lif_res|rank1    lif_res|wide|s0|0            space wide   sklearn valid 81.98  test 81.54 +/- 0.36 (n=2)
+stage1 hrf_res  author seed 0: 3 configs, best screening valid 90.11% (hrf_res|author|s0|2), non-finite 0
+stage1 hrf_res  author seed 1: 3 configs, best screening valid 93.37% (hrf_res|author|s1|1), non-finite 0
+stage1 hrf_res  author seed 2: 2 configs, best screening valid 88.75% (hrf_res|author|s2|1), non-finite 0
+stage1 hrf_res  wide   seed 0: 3 configs, best screening valid 75.05% (hrf_res|wide|s0|0), non-finite 0
+stage1 hrf_res  wide   seed 1: 3 configs, best screening valid 80.65% (hrf_res|wide|s1|0), non-finite 0
+stage1 hrf_res  wide   seed 2: 2 configs, best screening valid 90.40% (hrf_res|wide|s2|1), non-finite 0
+stage1 lif_res  author seed 0: 3 configs, best screening valid 70.51% (lif_res|author|s0|2), non-finite 0
+stage1 lif_res  author seed 1: 3 configs, best screening valid 61.47% (lif_res|author|s1|1), non-finite 1
+stage1 lif_res  author seed 2: 2 configs, best screening valid 74.88% (lif_res|author|s2|1), non-finite 0
+stage1 lif_res  wide   seed 0: 3 configs, best screening valid 80.88% (lif_res|wide|s0|0), non-finite 0
+stage1 lif_res  wide   seed 1: 3 configs, best screening valid 74.75% (lif_res|wide|s1|1), non-finite 0
+stage1 lif_res  wide   seed 2: 2 configs, best screening valid 75.75% (lif_res|wide|s2|1), non-finite 0
+RULE: H = max(93.64, 93.82) = 93.82; L = 81.54; H - L = 12.28 (paired 95% CI [11.51, 13.06]); HRF-Res < 90 (selected or released): False; anchors reproduce paper: True
+VERDICT: NOT FALSIFIED

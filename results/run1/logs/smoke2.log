@@ -1,0 +1,9 @@
+ENV {"torch": "2.7.1+cu128", "cuda": "12.8", "device": "cuda", "gpu": "NVIDIA H100 80GB HBM3", "tf32": false, "cpus": 8}
+
+=== readout_check ===
+readout check hrf_res: valid gpu 93.51% vs sklearn 93.53%
+readout check lif_res: valid gpu 68.61% vs sklearn 68.58%
+
+=== anchors ===
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

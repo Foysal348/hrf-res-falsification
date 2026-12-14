@@ -1,0 +1,23 @@
+SUMMARY
+anchor hrf_res: 93.52 +/- 0.19 (paper 93.64)
+anchor lif_res: 66.38 +/- 1.85 (paper 67.0)
+hrf_res|rank1    hrf_res|author|s2|56         space author sklearn valid 95.21  test 94.88 +/- 0.18 (n=10)
+hrf_res|rank2    hrf_res|author|s1|18         space author sklearn valid 95.14  test 95.05 +/- 0.15 (n=10)
+hrf_res|rank3    hrf_res|author|s2|40         space author sklearn valid 95.11  test 95.30 +/- 0.10 (n=10)
+lif_res|rank1    lif_res|wide|s1|46           space wide   sklearn valid 86.75  test 86.08 +/- 0.54 (n=10)
+lif_res|rank2    lif_res|wide|s2|17           space wide   sklearn valid 85.91  test 85.92 +/- 0.38 (n=10)
+lif_res|rank3    lif_res|wide|s1|75           space wide   sklearn valid 85.84  test 86.30 +/- 0.33 (n=10)
+stage1 hrf_res  author seed 0: 100 configs, best screening valid 94.51% (hrf_res|author|s0|6), non-finite 0
+stage1 hrf_res  author seed 1: 100 configs, best screening valid 95.16% (hrf_res|author|s1|18), non-finite 0
+stage1 hrf_res  author seed 2: 100 configs, best screening valid 95.21% (hrf_res|author|s2|56), non-finite 3
+stage1 hrf_res  wide   seed 0: 100 configs, best screening valid 92.91% (hrf_res|wide|s0|48), non-finite 0
+stage1 hrf_res  wide   seed 1: 100 configs, best screening valid 93.70% (hrf_res|wide|s1|21), non-finite 0
+stage1 hrf_res  wide   seed 2: 100 configs, best screening valid 91.67% (hrf_res|wide|s2|28), non-finite 0
+stage1 lif_res  author seed 0: 100 configs, best screening valid 81.60% (lif_res|author|s0|51), non-finite 12
+stage1 lif_res  author seed 1: 100 configs, best screening valid 82.05% (lif_res|author|s1|97), non-finite 14
+stage1 lif_res  author seed 2: 100 configs, best screening valid 79.70% (lif_res|author|s2|12), non-finite 18
+stage1 lif_res  wide   seed 0: 100 configs, best screening valid 84.40% (lif_res|wide|s0|87), non-finite 0
+stage1 lif_res  wide   seed 1: 100 configs, best screening valid 86.19% (lif_res|wide|s1|46), non-finite 0
+stage1 lif_res  wide   seed 2: 100 configs, best screening valid 84.82% (lif_res|wide|s2|17), non-finite 0
+RULE: H = max(93.64, 94.88) = 94.88; L = 86.08; H - L = 8.80 (paired 95% CI [8.38, 9.23]); HRF-Res < 90 (selected or released): False; anchors reproduce paper: True
+VERDICT: FALSIFIED (strength: strong)
